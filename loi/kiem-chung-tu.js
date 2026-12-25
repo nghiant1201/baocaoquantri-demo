@@ -40,7 +40,7 @@ export function dungCT(b, mt) {
     return { ...chung, so_hd, ngay_hd, han_tt, ma_ncc: n.ma, phieu, tien: t, thue, tong: t + thue };
   }
   const nv = b.nghiep_vu, o = Object.hasOwn(ct.nghiep_vu, nv ?? '') && ct.nghiep_vu[nv].phieu === L ? nv : loi(`Chọn loại ${L === 'PT' ? 'thu' : 'chi'}.`), so_tien = so(b.so_tien, 'Số tiền'); if (!(so_tien > 0) || !Number.isInteger(so_tien)) loi('Số tiền phải là số đồng chẵn, lớn hơn 0.');
-  const g = banGoc(dl, v.ma, 'TIEN', b.ngay) ?? dl.tien_no.find(x => x.don_vi === v.ma && x.bang === 'TIEN') ?? loi('Chưa có danh sách Tiền của đơn vị. Nhập danh sách này ở phần Tiền, công nợ trước.'), quy = (k, ten) => g.dong.some(d => `${d.tk}|${d.noi_giu}|${d.loai_tien}` === k) ? k : loi(`Chọn ${ten}.`);
+  const g = banGoc(dl, v.ma, 'TIEN', b.ngay) ?? dl.tien_no.find(x => x.don_vi === v.ma && x.bang === 'TIEN') ?? loi('Chưa có danh sách Tiền của đơn vị. Nhập danh sách này ở mục Số dư, kế hoạch trước.'), quy = (k, ten) => g.dong.some(d => `${d.tk}|${d.noi_giu}|${d.loai_tien}` === k) ? k : loi(`Chọn ${ten}.`);
   const ra = { ...chung, nghiep_vu: o, noi: quy(b.noi, 'quỹ hoặc tài khoản ngân hàng'), so_tien }; if (b.so_hd && (o === 'THU_KHACH' || o === 'TRA_NCC')) ra.so_hd = chu(b.so_hd, 'số hóa đơn', 40);
   if (o === 'THU_KHACH') ra.ma_kh = khach().ma; else if (o === 'TRA_NCC') ra.ma_ncc = ncc().ma;
   else if (o === 'NHAN_VAY' || o === 'TRA_VAY') { ra.khe_uoc = chu(b.khe_uoc, 'khế ước'); if (!dl.tien_no.some(x => x.don_vi === v.ma && x.bang === 'VAY' && x.dong.some(d => `${d.ngan_hang}|${d.khe_uoc}` === ra.khe_uoc))) loi('Khế ước không có trong danh sách Nợ vay.'); if (o === 'TRA_VAY') { ra.lai = so(b.lai ?? 0, 'Tiền lãi'); if (ra.lai > so_tien) loi('Tiền lãi lớn hơn số tiền chi.'); } }

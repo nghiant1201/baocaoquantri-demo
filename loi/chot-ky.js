@@ -34,7 +34,7 @@ export function tinhChot({ v, dl, thang, ch, cc, cauHinh, vatTu }) {
   else for (const q of kiem) if (!q.dat && q.xu_ly === 'chan') chan.push(`${q.ten}: đang lệch, phải sửa cho khớp.`);
   const tamCho = (dl.cho_duyet ?? []).filter(c => cua(c) && c.trang_thai === 'cho' && thangCua(c.ngay) === thang).length; if (tamCho) chan.push(`Còn ${tamCho} phiếu ở bảng tạm chờ người quản trị xác nhận.`);
   const cho = xacNhan.filter(b => !b.con); if (cho.length) chan.push(`Chờ xác nhận: ${cho.map(b => b.ten + (b.het ? ' (số đã đổi, xác nhận lại)' : '')).join(', ')}.`);
-  const soSanh = ['511', '521', '515', '711', '621', '622', '627', 'CL', '635', '641', '642', '811', '821', 'LN'].map(m => ({ ma: m, tk: m === 'CL' ? '632' : cay.tim[m].tk, ten: cay.tim[m].ten, uoc: cayUoc.tim[m].thang, that: cay.tim[m].thang })).filter(x => x.uoc !== null || x.that !== null);
+  const soSanh = ['511', '521', '515', '711', '621', '622', '627', '632TM', 'CL', '635', '641', '642', '811', '821', 'LN'].map(m => ({ ma: m, tk: cay.tim[m].tk, ten: cay.tim[m].ten, uoc: cayUoc.tim[m].thang, that: cay.tim[m].thang })).filter(x => x.uoc !== null || x.that !== null);
   return { thang, tam, uoc, dong, bps, lay, la, kiem, xacNhan, chan, thieu, canLyDo: kiem.filter(q => !q.dat && q.xu_ly === 'ly_do').map(q => q.ten), soSanh, tonBP, dauSo: JSON.stringify(dong.flatMap(o)), dau: JSON.stringify([xacNhan.map(b => b.dau), kiem.map(q => q.dat)]) };
 }
 export function soKTMau(T, cauHinh, heSo621 = 1.012) {

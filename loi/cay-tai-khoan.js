@@ -32,7 +32,7 @@ export function dungCay(la, cauHinh, { thang = 12, boPhan = '' } = {}) {
       } else con = laCon(nhom, n.ma, cap + 1);
     }
     const g = f => cong(con.map(x => f(x) === null ? null : (x.dau ?? 1) * f(x)));
-    return { ma: n.ma, tk: n.tk, ten: n.ten, dau: n.dau ?? 1, cap, con, kh: g(x => x.kh), thang: g(x => x.thang), luyKe: g(x => x.luyKe), tungThang: [...Array(12)].map((_, i) => g(x => x.tungThang[i])) };
+    return { ma: n.ma, tk: n.tk, ten: n.ten, dau: n.dau ?? 1, cap, con, ...(n.an_khi_trong && !con.length ? { an: true } : {}), kh: g(x => x.kh), thang: g(x => x.thang), luyKe: g(x => x.luyKe), tungThang: [...Array(12)].map((_, i) => g(x => x.tungThang[i])) };
   };
   const cay = cauHinh.cay.map(n => nut(n, 0)), tim = {}; (function di(x) { for (const n of x) { tim[n.ma] = n; di(n.con); } })(cay);
   const tru = f => { const a = f(tim[cauHinh.thu_nhap]), b = f(tim[cauHinh.chi_phi]); return a === null && b === null ? null : (a ?? 0) - (b ?? 0); };

@@ -3,16 +3,19 @@
  "hang": {
   "DV_GO1": [
    {
+    "ma": "SP-G1-01",
     "ten": "Bàn gỗ ngoài trời",
     "dvt": "bộ",
     "gia": 800000
    },
    {
+    "ma": "SP-G1-02",
     "ten": "Ghế gỗ ngoài trời",
     "dvt": "bộ",
     "gia": 800000
    },
    {
+    "ma": "SP-G1-90",
     "ten": "Ghế băng, mẫu cũ",
     "dvt": "bộ",
     "gia": 650000
@@ -20,16 +23,19 @@
   ],
   "DV_GO3": [
    {
+    "ma": "SP-G3-01",
     "ten": "Bàn khung nhôm",
     "dvt": "bộ",
     "gia": 800000
    },
    {
+    "ma": "SP-G3-02",
     "ten": "Ghế khung sắt",
     "dvt": "bộ",
     "gia": 800000
    },
    {
+    "ma": "SP-G3-90",
     "ten": "Khung sắt, mẫu cũ",
     "dvt": "bộ",
     "gia": 500000
@@ -37,16 +43,19 @@
   ],
   "DV_DA2": [
    {
+    "ma": "SP-D2-01",
     "ten": "Đá ốp lát",
     "dvt": "m2",
     "gia": 160000
    },
    {
+    "ma": "SP-D2-02",
     "ten": "Đá bậc thềm",
     "dvt": "m2",
     "gia": 160000
    },
    {
+    "ma": "SP-D2-90",
     "ten": "Đá quy cách lẻ",
     "dvt": "m2",
     "gia": 120000
@@ -54,16 +63,19 @@
   ],
   "DV_OTO1": [
    {
+    "ma": "XE-05",
     "ten": "Xe 5 chỗ",
     "dvt": "xe",
     "gia": 600000000
    },
    {
+    "ma": "XE-07",
     "ten": "Xe 7 chỗ",
     "dvt": "xe",
     "gia": 900000000
    },
    {
+    "ma": "PT-01",
     "ten": "Phụ tùng, phụ kiện",
     "dvt": "món",
     "gia": 1500000

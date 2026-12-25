@@ -1,13 +1,13 @@
 {
  "huong_dan": [
-  "Danh sách này nhập một lần khi bắt đầu dùng. Sau đó máy tự cộng dồn theo phiếu bán, mua, thu, chi, không phải nhập lại đầu mỗi tháng. Danh sách nhập sau chỉ để đối chiếu. Riêng Hạn mức vay và Thu chi khác có thay đổi thì cập nhật.",
-  "Mỗi sheet là toàn bộ các khoản còn lại tại ngày số liệu, tính bằng đồng, không ghi triệu đồng.",
-  "Cột tiêu đề đậm màu là bắt buộc, cột nhạt màu có thể để trống. Không đổi tên cột, tên sheet.",
-  "Danh sách không có khoản nào thì để trống các dòng, vẫn giữ sheet. Xóa sheet nào thì danh sách đó không được cập nhật.",
-  "Lấy số cuối ngày số liệu, sau khi đã ghi sổ hết các khoản thu, chi của ngày đó.",
+  "Mẫu này dùng chung cho mọi ngành: Gỗ, Đá, Viên nén, Ô tô, Bất động sản. Ngành nào không có phần nào thì để trống sheet đó.",
+  "Nhập một lần khi bắt đầu dùng. Sau đó máy tự cộng dồn theo phiếu bán, mua, thu, chi, nhập xuất kho, không phải nhập lại đầu mỗi tháng. Danh sách nhập sau chỉ để đối chiếu.",
+  "Có thay đổi mới phải cập nhật: Hạn mức vay, Thu chi khác, Tồn dở dang, Kế hoạch khi được duyệt lại. Đơn vị mua bán hàng hóa như Ô tô, Bất động sản nhập lại Tồn hàng để bán mỗi cuối tháng.",
+  "Các sheet Kế hoạch và kết quả, Số dư tháng trước, Tồn vật tư đầu kỳ để trống thì máy bỏ qua, giữ số đã có. Các sheet còn lại để trống nghĩa là không có khoản nào; chưa có số thì xóa sheet đó đi.",
+  "Số tiền tính bằng đồng, không ghi triệu đồng. Cột tiêu đề đậm màu là bắt buộc, cột nhạt màu có thể để trống. Không đổi tên cột, tên sheet.",
+  "Lấy số cuối ngày số liệu, sau khi đã ghi sổ hết các khoản của ngày đó.",
   "Phải thu, phải trả: ghi từng hóa đơn, không gộp theo khách. Biết khách hẹn trả ngày nào thì ghi Ngày dự kiến thu, vì dự báo tiền dựa vào cột này.",
-  "Thu chi khác: ghi các khoản sẽ thu, chi trong 30 ngày tới chưa có hóa đơn, như lương, thuế, bảo hiểm, điện.",
-  "Tự kiểm trước khi gửi: tổng sheet Tiền khớp số dư TK 111, 112, 113; Phải thu khớp TK 131; Phải trả khớp TK 331; Nợ vay khớp TK 341."
+  "Tự kiểm trước khi gửi: Tiền khớp TK 111, 112, 113; Phải thu khớp TK 131; Phải trả khớp TK 331; Nợ vay khớp TK 341; Tồn hàng để bán khớp TK 155, 156; Tồn dở dang khớp TK 154; Tồn vật tư khớp TK 152 cuối tháng {thang}."
  ],
  "cu_sau_ngay": 7,
  "toi_da_dong": 2000,
@@ -17,6 +17,174 @@
   90
  ],
  "bang": {
+  "KE_HOACH": {
+   "ten": "Kế hoạch và kết quả",
+   "mo_ta": "Mỗi khoản mục của mỗi nhà máy hoặc bộ phận một dòng: kế hoạch cả năm và số thực hiện từ tháng 1 đến tháng {thang}. Dòng SL ghi sản lượng theo đơn vị quy đổi. Đơn vị mua bán hàng hóa ghi giá vốn ở TK 632, nhánh Giá vốn hàng hóa.",
+   "khoa": [
+    "tk",
+    "tk_con",
+    "nhanh",
+    "khoan_muc",
+    "nhom",
+    "bo_phan"
+   ],
+   "nam": true,
+   "cot_thang": true,
+   "cot": [
+    {
+     "ma": "tk",
+     "ten": "TK",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "danh_muc": {
+      "511": "Doanh thu bán hàng",
+      "515": "Doanh thu tài chính",
+      "521": "Giảm trừ doanh thu",
+      "621": "Nguyên liệu, vật tư",
+      "622": "Nhân công",
+      "627": "Sản xuất chung",
+      "632": "Giá vốn",
+      "635": "Chi phí tài chính",
+      "641": "Chi phí bán hàng",
+      "642": "Chi phí quản lý",
+      "711": "Thu nhập khác",
+      "811": "Chi phí khác",
+      "821": "Thuế TNDN",
+      "SL": "Sản lượng"
+     }
+    },
+    {
+     "ma": "nhanh",
+     "ten": "Nhánh (TK 621, 632)",
+     "kieu": "Chữ",
+     "danh_muc": {
+      "Nguyên liệu": "",
+      "Vật tư": "",
+      "Giá vốn hàng hóa": "",
+      "Chênh lệch tồn": ""
+     }
+    },
+    {
+     "ma": "khoan_muc",
+     "ten": "Khoản mục",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "rong": 30
+    },
+    {
+     "ma": "bo_phan",
+     "ten": "Nhà máy, bộ phận",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "rong": 22
+    },
+    {
+     "ma": "nhom",
+     "ten": "Nhóm hàng (TK 511)",
+     "kieu": "Chữ",
+     "rong": 26
+    },
+    {
+     "ma": "tk_con",
+     "ten": "TK chi tiết",
+     "kieu": "Chữ",
+     "sap": "G/L Account"
+    },
+    {
+     "ma": "kh",
+     "ten": "Kế hoạch năm (đồng)",
+     "kieu": "Số",
+     "nghin": true
+    }
+   ]
+  },
+  "SO_DU_CU": {
+   "ten": "Số dư tháng trước",
+   "mo_ta": "Số dư cuối mỗi tháng, từ tháng 1 đến tháng {thang}, để vẽ xu hướng. Tồn kho gồm TK 152, 153, 154, 155, 156.",
+   "khoa": [
+    "thang"
+   ],
+   "nam": true,
+   "cot": [
+    {
+     "ma": "thang",
+     "ten": "Tháng",
+     "kieu": "Số",
+     "bat_buoc": true,
+     "truoc_mo": true
+    },
+    {
+     "ma": "ton",
+     "ten": "Tồn kho (đồng)",
+     "kieu": "Số",
+     "nghin": true,
+     "khong_am": true
+    },
+    {
+     "ma": "phai_thu",
+     "ten": "Phải thu (đồng)",
+     "kieu": "Số",
+     "nghin": true,
+     "khong_am": true
+    },
+    {
+     "ma": "qua_han",
+     "ten": "Trong đó quá hạn (đồng)",
+     "kieu": "Số",
+     "nghin": true,
+     "khong_am": true
+    }
+   ]
+  },
+  "TON_152": {
+   "ten": "Tồn vật tư đầu kỳ",
+   "mo_ta": "Tồn kho TK 152 đầu ngày {mo_tu}, theo nhóm hoặc mã vật tư, từng nhà máy. Sau đó máy tự cộng trừ theo phiếu nhập, xuất.",
+   "khoa": [
+    "bo_phan",
+    "ma_vt",
+    "lo"
+   ],
+   "nam": true,
+   "cot": [
+    {
+     "ma": "bo_phan",
+     "ten": "Nhà máy, bộ phận",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "rong": 22
+    },
+    {
+     "ma": "ma_vt",
+     "ten": "Nhóm hoặc mã vật tư",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "rong": 26,
+     "sap": "Material"
+    },
+    {
+     "ma": "lo",
+     "ten": "Số lô",
+     "kieu": "Chữ",
+     "sap": "Batch"
+    },
+    {
+     "ma": "so_luong",
+     "ten": "Số lượng",
+     "kieu": "Số",
+     "bat_buoc": true,
+     "nghin": true,
+     "duong": true
+    },
+    {
+     "ma": "so_tien",
+     "ten": "Giá trị (đồng)",
+     "kieu": "Số",
+     "bat_buoc": true,
+     "nghin": true,
+     "khong_am": true
+    }
+   ]
+  },
   "TIEN": {
    "ten": "Tiền",
    "mo_ta": "Mỗi quỹ, mỗi tài khoản ngân hàng một dòng. Ngoại tệ thì ghi số nguyên tệ và tỷ giá.",
@@ -349,6 +517,88 @@
      "nghin": true,
      "duong": true,
      "sap": "Amount"
+    }
+   ]
+  },
+  "TON_HANG": {
+   "ten": "Tồn hàng để bán",
+   "mo_ta": "Thành phẩm, hàng hóa còn trong kho (TK 155, 156), mỗi mặt hàng mỗi lần nhập kho một dòng. Ngày nhập kho dùng để tính hàng chậm trên 90 ngày. Sau đó máy tự cộng nhập kho thành phẩm, trừ bán hàng.",
+   "khoa": [],
+   "cu_sau_ngay": 31,
+   "cot": [
+    {
+     "ma": "ma_hang",
+     "ten": "Mã mặt hàng",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "sap": "Material"
+    },
+    {
+     "ma": "ten_hang",
+     "ten": "Tên mặt hàng",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "rong": 30
+    },
+    {
+     "ma": "dvt",
+     "ten": "Đơn vị tính",
+     "kieu": "Chữ"
+    },
+    {
+     "ma": "ngay_nhap",
+     "ten": "Ngày nhập kho",
+     "kieu": "Ngày",
+     "bat_buoc": true,
+     "so_ngay": "qua",
+     "sap": "Goods Receipt Date"
+    },
+    {
+     "ma": "so_luong",
+     "ten": "Số lượng tồn",
+     "kieu": "Số",
+     "bat_buoc": true,
+     "nghin": true,
+     "duong": true
+    },
+    {
+     "ma": "so_tien",
+     "ten": "Giá trị tồn (đồng)",
+     "kieu": "Số",
+     "bat_buoc": true,
+     "nghin": true,
+     "khong_am": true
+    }
+   ]
+  },
+  "DO_DANG": {
+   "ten": "Tồn dở dang",
+   "mo_ta": "Số dư TK 154 theo nhà máy, công trình. Đơn vị đã nhập sản lượng từng công đoạn thì máy tự tính, danh sách này chỉ để tham khảo.",
+   "khoa": [],
+   "tuy_chon": true,
+   "cu_sau_ngay": 31,
+   "cot": [
+    {
+     "ma": "bo_phan",
+     "ten": "Nhà máy, bộ phận",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "rong": 22
+    },
+    {
+     "ma": "noi_dung",
+     "ten": "Lệnh, công trình, nội dung",
+     "kieu": "Chữ",
+     "bat_buoc": true,
+     "rong": 34
+    },
+    {
+     "ma": "so_tien",
+     "ten": "Giá trị dở dang (đồng)",
+     "kieu": "Số",
+     "bat_buoc": true,
+     "nghin": true,
+     "khong_am": true
     }
    ]
   }

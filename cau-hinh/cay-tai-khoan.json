@@ -149,6 +149,14 @@
        "theo": "khoan_muc"
       },
       {
+       "ma": "632TM",
+       "tk": "632",
+       "nhanh": "Giá vốn hàng hóa",
+       "ten": "Giá vốn hàng hóa mua bán (TK 156)",
+       "theo": "khoan_muc",
+       "an_khi_trong": true
+      },
+      {
        "ma": "CL",
        "tk": "632",
        "nhanh": "Chênh lệch tồn",

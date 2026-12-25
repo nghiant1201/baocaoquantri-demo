@@ -2,8 +2,8 @@ import { chiTietSo, SO_XEM } from '../loi/chi-tiet-so.js';
 const TRANG = 200;
 /** dvs: [{ ma, ten, nganh, so }] như trang đang dùng; loc: { dv, nganh } để mở sẵn một đơn vị hoặc một ngành. */
 export function moChiTietSo(cx, ma, { dvs, ngay, loc = {} }) {
-  const { $, H, so, luaChon, mo, layDL, CN, CT, DMK, VT, TNO } = cx, S = SO_XEM[ma], vn = d => d.split('-').reverse().join('/'), ty = (x, le = 1) => so(x === null || x === undefined ? null : x / 1e6, le);
-  const trongPV = dvs.filter(d => d.so && (!loc.nganh || d.nganh === loc.nganh)), tat = chiTietSo(ma, { dl: layDL(), cn: CN, ct: CT, dmKho: DMK, vatTu: VT, no: TNO, dvs: trongPV, ngay });
+  const { $, H, so, luaChon, mo, layDL, CN, CT, DMK, VT } = cx, S = SO_XEM[ma], vn = d => d.split('-').reverse().join('/'), ty = (x, le = 1) => so(x === null || x === undefined ? null : x / 1e6, le);
+  const trongPV = dvs.filter(d => d.so && (!loc.nganh || d.nganh === loc.nganh)), tat = chiTietSo(ma, { dl: layDL(), ct: CT, dmKho: DMK, vatTu: VT, dvs: trongPV, ngay });
   const chua = trongPV.filter(d => d.so[ma] === null).map(d => d.ten), dvCo = [...new Map(tat.map(d => [d.ma_dv, d.don_vi]))], cong = ds => ds.reduce((a, d) => a + d.gt, 0);
   const o = (c, x) => x === null || x === undefined || x === '' ? '–' : c.kieu === 'ngay' ? vn(x) : c.kieu === 'tien' ? ty(x) : c.kieu === 'so' ? so(x, Math.abs(x % 1) > 1e-6 ? 1 : 0) : H(x);
   let chon = loc.dv ?? '';

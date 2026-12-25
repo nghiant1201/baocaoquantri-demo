@@ -30,6 +30,7 @@ export function apNgay(kho, dl, ngay, ch, vatTu) {
         const TEN = 'Theo ngày, chưa chia nhóm hàng'; cong(d => d.tk === '511' && d.bo_phan === bp && d.khoan_muc === TEN, { tk: '511', khoan_muc: TEN, nhom: TEN, bo_phan: bp }, k, lay('doanh_thu', bp));
         cong(d => d.tk === '641' && d.bo_phan === bp && d.khoan_muc === ch.khoan_muc_641_that, { tk: '641', khoan_muc: ch.khoan_muc_641_that, bo_phan: bp }, k, lay('xuat_hang', bp));
         const khSL = v.la.filter(d => d.tk === 'SL' && d.bo_phan === bp).reduce((a, d) => a + (d.kh ?? 0), 0);
+        const khDT = v.la.filter(d => d.tk === '511' && d.bo_phan === bp).reduce((a, d) => a + (d.kh ?? 0), 0); for (const d of la) if (d.bo_phan === bp && d.kh && khDT && ch.theo_doanh_thu?.includes(d.nhanh)) d.th[k] = Math.round(d.kh / khDT * lay('doanh_thu', bp));
         for (const d of la) if (d.bo_phan === bp && d.kh && ch.theo_san_luong.includes(d.tk) && khSL) d.th[k] = d.kh / khSL * lay('san_luong', bp);
       }
       if (soNgay) for (const d of la) if (d.kh && ch.theo_ngay_ke_hoach.includes(d.tk) && !(d.tk === '641' && d.khoan_muc === ch.khoan_muc_641_that)) d.th[k] = khThang(d) * soNgay / lam.length;
