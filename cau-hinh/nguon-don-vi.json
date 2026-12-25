@@ -1,0 +1,80 @@
+{
+ "nguon": {
+  "SAP": "SAP S/4HANA",
+  "VERP": "VERP",
+  "EXCEL": "Tệp Excel theo mẫu",
+  "NHAP": "Nhập trên màn hình"
+ },
+ "quy_tac": [
+  {
+   "don_vi": "GO_1",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "GO_1",
+   "tu_ky": "2026-07",
+   "nguon": "SAP"
+  },
+  {
+   "don_vi": "DA_2",
+   "tu_ky": "2025-01",
+   "nguon": "VERP"
+  },
+  {
+   "don_vi": "VN_1",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "GO_2",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "GO_3",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "DA_1",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "DA_3",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "DA_4",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "DA_5",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "DA_6",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "OTO_1",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "OTO_2",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  },
+  {
+   "don_vi": "BDS_1",
+   "tu_ky": "2025-01",
+   "nguon": "EXCEL"
+  }
+ ]
+}

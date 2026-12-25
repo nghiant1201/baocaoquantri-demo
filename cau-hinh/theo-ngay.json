@@ -1,0 +1,113 @@
+{
+ "mo_tu": "2027-10-01",
+ "nghi_thu": [
+  0
+ ],
+ "ngay_le": [
+  "01-01",
+  "04-30",
+  "05-01",
+  "09-02"
+ ],
+ "trong_so_thang": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "canh_bao_gap": 3,
+ "canh_bao_gia": 0.2,
+ "gia_xuat": "Bình quân sau mỗi lần nhập",
+ "chi_tieu": [
+  {
+   "ma": "san_luong",
+   "ten": "Sản lượng",
+   "dvt": "m3 quy đổi",
+   "he_so": 1,
+   "le": 1
+  },
+  {
+   "ma": "doanh_thu",
+   "ten": "Doanh thu bán hàng (TK 511)",
+   "dvt": "triệu đồng",
+   "he_so": 1000000,
+   "le": 0
+  },
+  {
+   "ma": "xuat_hang",
+   "ten": "Chi phí xuất hàng (TK 641)",
+   "dvt": "triệu đồng",
+   "he_so": 1000000,
+   "le": 1
+  }
+ ],
+ "khoan_muc_641_that": "Xuất hàng",
+ "theo_san_luong": [
+  "622"
+ ],
+ "theo_ngay_ke_hoach": [
+  "627",
+  "635",
+  "641",
+  "642"
+ ],
+ "cho_chot": [
+  "521",
+  "515",
+  "711",
+  "811",
+  "821"
+ ],
+ "tk_phai_tra": "3319000047",
+ "loai_phieu": {
+  "NM": {
+   "ten": "Nhập mua hàng",
+   "no": "152",
+   "co": "331",
+   "chieu": 1,
+   "nghiep_vu": "101",
+   "bat_buoc": [
+    "don_mua",
+    "ncc"
+   ]
+  },
+  "XS": {
+   "ten": "Xuất cho sản xuất",
+   "no": "621",
+   "co": "152",
+   "chieu": -1,
+   "nghiep_vu": "261",
+   "bat_buoc": [
+    "noi_nhan"
+   ]
+  },
+  "NL": {
+   "ten": "Sản xuất nhập lại kho",
+   "no": "152",
+   "co": "621",
+   "chieu": 1,
+   "nghiep_vu": "262",
+   "bat_buoc": [
+    "noi_nhan"
+   ]
+  },
+  "XK": {
+   "ten": "Xuất bán, xuất khác",
+   "no": "chờ Kế toán",
+   "co": "152",
+   "chieu": -1,
+   "nghiep_vu": "",
+   "bat_buoc": [
+    "dien_giai"
+   ]
+  }
+ }
+}

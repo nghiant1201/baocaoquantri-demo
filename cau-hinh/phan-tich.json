@@ -1,0 +1,211 @@
+{
+ "chieu": [
+  {
+   "ma": "nam",
+   "ten": "Năm"
+  },
+  {
+   "ma": "quy",
+   "ten": "Quý"
+  },
+  {
+   "ma": "thang",
+   "ten": "Tháng"
+  },
+  {
+   "ma": "ngay",
+   "ten": "Ngày"
+  },
+  {
+   "ma": "nganh",
+   "ten": "Ngành"
+  },
+  {
+   "ma": "don_vi",
+   "ten": "Đơn vị"
+  },
+  {
+   "ma": "nha_may",
+   "ten": "Nhà máy"
+  },
+  {
+   "ma": "khach",
+   "ten": "Khách hàng"
+  },
+  {
+   "ma": "thi_truong",
+   "ten": "Thị trường"
+  },
+  {
+   "ma": "nhom_hang",
+   "ten": "Nhóm hàng"
+  },
+  {
+   "ma": "san_pham",
+   "ten": "Sản phẩm"
+  },
+  {
+   "ma": "loai_go",
+   "ten": "Loại gỗ"
+  },
+  {
+   "ma": "loai_sx",
+   "ten": "Sản xuất / gia công"
+  },
+  {
+   "ma": "khong_gian",
+   "ten": "Trong nhà / ngoài trời"
+  },
+  {
+   "ma": "nguon",
+   "ten": "Nguồn dữ liệu"
+  }
+ ],
+ "chi_tieu": [
+  {
+   "ma": "doanh_thu",
+   "ten": "Doanh thu",
+   "dvt": "triệu đồng",
+   "kieu": "tong",
+   "truong": "doanh_thu",
+   "chia": 1000000,
+   "le": 0
+  },
+  {
+   "ma": "kim_ngach",
+   "ten": "Kim ngạch",
+   "dvt": "USD",
+   "kieu": "tong",
+   "truong": "usd",
+   "le": 0
+  },
+  {
+   "ma": "san_luong",
+   "ten": "Sản lượng",
+   "dvt": "m³",
+   "kieu": "tong",
+   "truong": "m3",
+   "le": 1
+  },
+  {
+   "ma": "so_luong",
+   "ten": "Số lượng",
+   "dvt": "cái",
+   "kieu": "tong",
+   "truong": "so_luong",
+   "le": 0
+  },
+  {
+   "ma": "so_cont",
+   "ten": "Số container",
+   "dvt": "cont",
+   "kieu": "dem",
+   "truong": "container",
+   "le": 0
+  },
+  {
+   "ma": "don_gia",
+   "ten": "Đơn giá bình quân",
+   "dvt": "triệu đồng/m³",
+   "kieu": "ti_le",
+   "tu": "doanh_thu",
+   "mau": "san_luong",
+   "le": 2
+  }
+ ],
+ "the_so": [
+  "doanh_thu",
+  "kim_ngach",
+  "san_luong",
+  "so_cont"
+ ],
+ "mau_xem": [
+  {
+   "ten": "Doanh thu theo khách và nhóm hàng",
+   "dong": [
+    "khach"
+   ],
+   "cot": [
+    "nhom_hang"
+   ],
+   "chi_tieu": [
+    "doanh_thu"
+   ],
+   "so_sanh": "",
+   "loc": {}
+  },
+  {
+   "ten": "Khách × nhóm hàng × tháng",
+   "dong": [
+    "khach",
+    "nhom_hang"
+   ],
+   "cot": [
+    "thang"
+   ],
+   "chi_tieu": [
+    "doanh_thu"
+   ],
+   "so_sanh": "",
+   "loc": {}
+  },
+  {
+   "ten": "Thị trường × loại gỗ",
+   "dong": [
+    "thi_truong"
+   ],
+   "cot": [
+    "loai_go"
+   ],
+   "chi_tieu": [
+    "doanh_thu",
+    "don_gia"
+   ],
+   "so_sanh": "",
+   "loc": {}
+  },
+  {
+   "ten": "Đơn vị so với kế hoạch",
+   "dong": [
+    "nganh",
+    "don_vi"
+   ],
+   "cot": [],
+   "chi_tieu": [
+    "doanh_thu",
+    "san_luong"
+   ],
+   "so_sanh": "ke_hoach",
+   "loc": {}
+  },
+  {
+   "ten": "Nhà máy so với cùng kỳ",
+   "dong": [
+    "nha_may",
+    "nhom_hang"
+   ],
+   "cot": [],
+   "chi_tieu": [
+    "doanh_thu",
+    "don_gia"
+   ],
+   "so_sanh": "cung_ky",
+   "loc": {}
+  },
+  {
+   "ten": "Trong nhà / ngoài trời theo quý",
+   "dong": [
+    "khong_gian",
+    "nhom_hang"
+   ],
+   "cot": [
+    "quy"
+   ],
+   "chi_tieu": [
+    "doanh_thu"
+   ],
+   "so_sanh": "",
+   "loc": {}
+  }
+ ]
+}

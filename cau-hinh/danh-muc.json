@@ -1,0 +1,70 @@
+{
+ "tong_don_vi": 13,
+ "don_vi": {
+  "GO_1": {
+   "ten": "Xí nghiệp Gỗ 1",
+   "nganh": "Gỗ"
+  },
+  "DA_2": {
+   "ten": "Nhà máy Đá 2",
+   "nganh": "Đá"
+  },
+  "VN_1": {
+   "ten": "Nhà máy Viên nén 1",
+   "nganh": "Viên nén"
+  },
+  "GO_2": {
+   "ten": "Xí nghiệp Gỗ 2",
+   "nganh": "Gỗ"
+  },
+  "GO_3": {
+   "ten": "Xí nghiệp Gỗ 3",
+   "nganh": "Gỗ"
+  },
+  "DA_1": {
+   "ten": "Nhà máy Đá 1",
+   "nganh": "Đá"
+  },
+  "DA_3": {
+   "ten": "Nhà máy Đá 3",
+   "nganh": "Đá"
+  },
+  "DA_4": {
+   "ten": "Nhà máy Đá 4",
+   "nganh": "Đá"
+  },
+  "DA_5": {
+   "ten": "Nhà máy Đá 5",
+   "nganh": "Đá"
+  },
+  "DA_6": {
+   "ten": "Nhà máy Đá 6",
+   "nganh": "Đá"
+  },
+  "OTO_1": {
+   "ten": "Đại lý Ô tô 1",
+   "nganh": "Ô tô"
+  },
+  "OTO_2": {
+   "ten": "Đại lý Ô tô 2",
+   "nganh": "Ô tô"
+  },
+  "BDS_1": {
+   "ten": "Bất động sản 1",
+   "nganh": "Bất động sản"
+  }
+ },
+ "nha_may": {
+  "9101": "NM Sơ chế - Phôi",
+  "9102": "NM Tinh chế 1",
+  "9103": "NM Tinh chế 2",
+  "9199": "Kho thành phẩm"
+ },
+ "nganh": [
+  "Gỗ",
+  "Đá",
+  "Ô tô",
+  "Bất động sản",
+  "Viên nén"
+ ]
+}

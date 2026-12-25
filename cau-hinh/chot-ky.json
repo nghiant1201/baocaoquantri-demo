@@ -1,0 +1,121 @@
+{
+ "han_ngay": 8,
+ "theo_thu_tu": true,
+ "nguoi_chot": "Kế toán trưởng đơn vị",
+ "lam_tron": 1000,
+ "bo_phan": [
+  {
+   "ma": "KD",
+   "ten": "KH Kinh doanh",
+   "tk": [
+    "511",
+    "521",
+    "641"
+   ]
+  },
+  {
+   "ma": "NLVT",
+   "ten": "NL-VT",
+   "tk": [
+    "621",
+    "627",
+    "152"
+   ]
+  },
+  {
+   "ma": "NS",
+   "ten": "Nhân sự",
+   "tk": [
+    "622",
+    "642"
+   ]
+  },
+  {
+   "ma": "KT",
+   "ten": "Kế toán",
+   "tk": [
+    "515",
+    "632",
+    "635",
+    "711",
+    "811",
+    "821",
+    "421"
+   ]
+  }
+ ],
+ "dong_them": [
+  {
+   "tk": "521",
+   "nhanh": "",
+   "khoan_muc": "Trả lại, giảm giá, chiết khấu"
+  },
+  {
+   "tk": "632",
+   "nhanh": "Chênh lệch tồn",
+   "khoan_muc": "Chênh lệch tồn 154, 155"
+  },
+  {
+   "tk": "821",
+   "nhanh": "",
+   "khoan_muc": "Thuế TNDN"
+  }
+ ],
+ "dong_kiem": [
+  {
+   "tk": "152",
+   "khoan_muc": "Tồn kho 152 cuối tháng theo sổ cái"
+  },
+  {
+   "tk": "632",
+   "khoan_muc": "Tổng giá vốn 632 theo sổ cái"
+  },
+  {
+   "tk": "421",
+   "khoan_muc": "Lợi nhuận kết chuyển sang 421"
+  }
+ ],
+ "doi_chieu": [
+  {
+   "ma": "du_ngay",
+   "ten": "Đủ số các ngày làm việc và phiếu xuất kho",
+   "chu": "NLVT",
+   "xu_ly": "ly_do"
+  },
+  {
+   "ma": "511",
+   "ten": "Doanh thu 511: sổ cái so với số nhập hằng ngày",
+   "chu": "KD",
+   "lech": 0.005,
+   "xu_ly": "ly_do"
+  },
+  {
+   "ma": "621",
+   "ten": "Chi phí 621: sổ cái so với phiếu xuất kho",
+   "chu": "NLVT",
+   "lech": 0.01,
+   "xu_ly": "ly_do"
+  },
+  {
+   "ma": "152",
+   "ten": "Tồn kho 152: sổ cái so với tồn theo phiếu",
+   "chu": "NLVT",
+   "lech": 0.02,
+   "xu_ly": "ly_do"
+  },
+  {
+   "ma": "632",
+   "ten": "Giá vốn 632: sổ cái so với 621 + 622 + 627 + chênh lệch tồn",
+   "chu": "KT",
+   "lech": 0,
+   "xu_ly": "chan"
+  },
+  {
+   "ma": "421",
+   "ten": "Lợi nhuận 421: sổ cái so với doanh thu trừ chi phí",
+   "chu": "KT",
+   "lech": 0,
+   "xu_ly": "chan"
+  }
+ ]
+}
