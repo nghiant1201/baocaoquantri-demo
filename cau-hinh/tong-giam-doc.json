@@ -8,6 +8,10 @@
   "xu_ly": 0.3
  },
  "tien_toi_thieu": 0,
+ "thieu_so": {
+  "ten": "Chưa đủ số",
+  "phu_trach": "Kế toán đơn vị"
+ },
  "so_viec": 5,
  "moi_loai_truoc": 1,
  "ghi_chu_viec": "nguong: số tiền từ mức này mới thành việc cần quyết. Xếp theo số lần vượt ngưỡng, mỗi loại lấy trước moi_loai_truoc việc để không bị một loại chiếm hết.",
@@ -23,6 +27,12 @@
    "nguong": 1000000000,
    "phu_trach": "KH Kinh doanh, Kế toán",
    "cau": "Dừng giao hàng cho khách nợ quá hạn hay cho thêm hạn?"
+  },
+  "DON_TRE": {
+   "ten": "Đơn hàng trễ hẹn",
+   "nguong": 200000000,
+   "phu_trach": "KH Kinh doanh, Nhà máy",
+   "cau": "Dồn sức làm trước hay báo khách dời ngày giao?"
   },
   "CHI_PHI": {
    "ten": "Chi phí vượt kế hoạch",

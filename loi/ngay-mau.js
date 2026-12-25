@@ -2,7 +2,7 @@ import { lichThang } from './theo-ngay.js'; import { khoaTon } from './kho-152.j
 export function taoNgayMau(kho, vatTu, ch, dmKho, den = '2027-10-18') {
   let h = 71027; const r = () => (h = (h * 1103515245 + 12345) % 2147483648) / 2147483648, so = [], phieu = [], ton_dau = [], lam = lichThang(2027, 10, ch).filter(d => d.lam), qua = lam.filter(d => d.ngay <= den); let id = 0;
   const tron = (x, le = 0) => Math.round(x * 10 ** le) / 10 ** le;
-  for (const [ma, nhip, thieu] of [['XNTL', 1.02, 0], ['NHOM_SAT', .95, 0], ['DA_BD', 1.01, 2]]) {
+  for (const [ma, nhip, thieu] of [['DV_GO1', 1.02, 0], ['DV_GO3', .95, 0], ['DV_DA2', 1.01, 2]]) {
     const v = kho[ma]; if (!v) continue; const bps = [...new Set(v.la.map(d => d.bo_phan))], kh = (tk, bp, km) => v.la.filter(d => d.tk === tk && d.bo_phan === bp && (!km || d.khoan_muc === km)).reduce((a, d) => a + (d.kh ?? 0), 0) / 12 / lam.length, dsVT = vatTu.filter(x => x.nganh === v.nganh && x.con_dung), conLo = {}, cua = (ds, bp) => ds.filter(x => x.don_vi === ma && x.bo_phan === bp);
     const ngayDung = (x, bp) => kh('621', bp, x.khoan_muc) / dsVT.filter(y => y.khoan_muc === x.khoan_muc).length / x.gia;
     const vaoLo = (bp, x, lo, sl) => { if (lo) (conLo[`${ma}|${khoaTon(bp, x.ma)}`] ??= []).push({ lo, sl }); };
@@ -16,8 +16,8 @@ export function taoNgayMau(kho, vatTu, ch, dmKho, den = '2027-10-18') {
         for (const [chi_tieu, g] of [['san_luong', tron(kh('SL', bp) * k, 1)], ['doanh_thu', Math.round(kh('511', bp) * nhip * (.85 + r() * .3) / 1e6) * 1e6], ['xuat_hang', Math.round(kh('641', bp, 'Xuất hàng') * (.85 + r() * .3) / 1e5) * 1e5]]) so.push({ don_vi: ma, bo_phan: bp, ngay, chi_tieu, gia_tri: g });
         for (const [nhanh, o] of [['Nguyên liệu', { lenh: cua(dmKho.lenh, bp)[0].so }], ['Vật tư', { bo_phan_cp: cua(dmKho.bo_phan_cp, bp)[0].ma }]]) them('XS', ngay, bp, o, dsVT.filter(x => x.nhanh === nhanh).flatMap(x => xuatLo(bp, x, Math.max(.1, tron(ngayDung(x, bp) * k * 1.03, 1)))));
       }
-      if (ma === 'XNTL' && i === 6) them('NL', ngay, bps[0], { bo_phan_cp: cua(dmKho.bo_phan_cp, bps[0])[0].ma, dien_giai: 'Dùng không hết' }, [{ ma_vt: 'BB-THUNG', so_luong: 20, don_gia: 0 }]);
-      if (ma === 'XNTL' && i === 9) them('XK', ngay, bps[0], { dien_giai: 'Bán vật tư' }, [{ ma_vt: 'KEO-GHEP', so_luong: 10, don_gia: 0 }]);
+      if (ma === 'DV_GO1' && i === 6) them('NL', ngay, bps[0], { bo_phan_cp: cua(dmKho.bo_phan_cp, bps[0])[0].ma, dien_giai: 'Dùng không hết' }, [{ ma_vt: 'BB-THUNG', so_luong: 20, don_gia: 0 }]);
+      if (ma === 'DV_GO1' && i === 9) them('XK', ngay, bps[0], { dien_giai: 'Bán vật tư' }, [{ ma_vt: 'KEO-GHEP', so_luong: 10, don_gia: 0 }]);
     });
   }
   return { so, phieu, ton_dau };

@@ -9,7 +9,7 @@ const themGoc = (ds, dl, bang, M, T) => { const co = new Set(ds.map(x => chuanMa
 export const dsKhach = (ct, dl) => themGoc([...ct.khach_hang, ...(dl?.doi_tac ?? []).filter(x => x.loai === 'khach')], dl, 'PHAI_THU', 'ma_kh', 'ten_kh'), dsNCC = (ct, dmKho, dl) => themGoc([...dmKho.nha_cung_cap.map(x => ({ ...x, ...ct.ncc_them[x.ma] })), ...(dl?.doi_tac ?? []).filter(x => x.loai === 'ncc')], dl, 'PHAI_TRA', 'ma_ncc', 'ten_ncc');
 export const banGoc = (dl, ma_dv, bang, ngay) => dl.tien_no.filter(x => x.don_vi === ma_dv && x.bang === bang && x.ngay <= ngay && x.lam_goc !== false && x.lam_goc !== 0).sort((a, b) => a.ngay < b.ngay ? 1 : -1)[0] ?? null;
 /** Phiếu nào làm đổi danh sách nào. */
-export const chamBang = c => c.loai === 'BH' ? ['PHAI_THU'] : c.loai === 'HM' || c.loai === 'NM' ? ['PHAI_TRA'] : ['TIEN', ...({ THU_KHACH: ['PHAI_THU'], TRA_NCC: ['PHAI_TRA'], NHAN_VAY: ['VAY'], TRA_VAY: ['VAY'] }[c.nghiep_vu] ?? [])];
+export const chamBang = c => !['BH', 'HM', 'NM', 'PT', 'PC'].includes(c.loai) ? [] : c.loai === 'BH' ? ['PHAI_THU'] : c.loai === 'HM' || c.loai === 'NM' ? ['PHAI_TRA'] : ['TIEN', ...({ THU_KHACH: ['PHAI_THU'], TRA_NCC: ['PHAI_TRA'], NHAN_VAY: ['VAY'], TRA_VAY: ['VAY'] }[c.nghiep_vu] ?? [])];
 const THU_TU = { NM: 0, BH: 0, HM: 1, PT: 2, PC: 3 };
 /** Trả về { dong, goc, cap, soPhieu, loi, ung }; null nếu chưa có danh sách gốc. */
 export function soDen(dl, ct, dmKho, ma_dv, bang, ngay) {
@@ -43,16 +43,17 @@ export function doiChieu(bang, tinh, thuc) {
   const [k, g, t] = { TIEN: [khoaTien, 'so_du', d => d.noi_giu], VAY: [khoaVay, 'du_no', d => `${d.khe_uoc}, ${d.ngan_hang}`], PHAI_THU: [d => `${chuanMa(d.ma_kh)}|${chuanHD(d.so_hd)}`, 'so_tien', d => `${d.ten_kh}, hóa đơn ${d.so_hd}`], PHAI_TRA: [d => `${chuanMa(d.ma_ncc)}|${chuanHD(d.so_hd)}`, 'so_tien', d => `${d.ten_ncc}, ${/^NM-/.test(d.so_hd) ? 'phiếu nhập' : 'hóa đơn'} ${d.so_hd}`] }[bang], r = new Map();
   for (const [ds, c] of [[tinh, 'tinh'], [thuc, 'thuc']]) for (const d of ds) { const x = r.get(k(d)) ?? { ten: t(d), tinh: 0, thuc: 0 }; x[c] += d[g]; r.set(k(d), x); } return [...r.values()].map(x => ({ ...x, lech: x.thuc - x.tinh })).filter(x => Math.abs(x.lech) >= 1).sort((a, b) => Math.abs(b.lech) - Math.abs(a.lech));
 }
-/** Doanh thu trong ngày: có phiếu bán hàng thì lấy tổng phiếu chưa thuế, không cộng thêm số gõ tay. */
+/** Số trong ngày lấy từ phiếu: doanh thu từ phiếu bán, sản lượng từ công đoạn cuối, chi phí xuất hàng từ hóa đơn dịch vụ và phiếu chi TK 641. Có phiếu thì không cộng thêm số gõ tay. */
 export function soCoPhieu(so, ct) {
-  const p = new Map(); for (const c of ct) if (c.loai === 'BH' && !c.huy) { const k = `${c.don_vi}|${c.bo_phan}|${c.ngay}`; p.set(k, (p.get(k) ?? 0) + c.tien); } if (!p.size) return so;
-  const ra = so.map(s => { const k = `${s.don_vi}|${s.bo_phan}|${s.ngay}`; if (s.chi_tieu !== 'doanh_thu' || !p.has(k)) return s; const g = p.get(k); p.delete(k); return { ...s, gia_tri: g, gia_tri_go: s.gia_tri }; });
-  for (const [k, g] of p) { const [don_vi, bo_phan, ngay] = k.split('|'); ra.push({ don_vi, bo_phan, ngay, chi_tieu: 'doanh_thu', gia_tri: g, chi_phieu: true }); } return ra;
+  const p = new Map(), lay = c => c.loai === 'BH' ? ['doanh_thu', c.tien] : c.loai === 'SL' ? ['san_luong', c.san_luong] : c.loai === 'HM' && c.tk_cp === '641' ? ['xuat_hang', c.tien] : c.loai === 'PC' && c.tk_du === '641' && c.bo_phan ? ['xuat_hang', c.so_tien] : null;
+  for (const c of ct) { const x = c.huy ? null : lay(c); if (!x) continue; const k = `${c.don_vi}|${c.bo_phan}|${c.ngay}|${x[0]}`; p.set(k, Math.round(((p.get(k) ?? 0) + x[1]) * 1e6) / 1e6); } if (!p.size) return so;
+  const ra = so.map(s => { const k = `${s.don_vi}|${s.bo_phan}|${s.ngay}|${s.chi_tieu}`; if (!p.has(k)) return s; const g = p.get(k); p.delete(k); return { ...s, gia_tri: g, gia_tri_go: s.gia_tri }; });
+  for (const [k, g] of p) { const [don_vi, bo_phan, ngay, chi_tieu] = k.split('|'); ra.push({ don_vi, bo_phan, ngay, chi_tieu, gia_tri: g, ...(chi_tieu === 'san_luong' ? {} : { chi_phieu: true }) }); } return ra;
 }
 /** Bút toán để người nhập xem trước khi lưu. */
 export function butToan(c, ct) {
   const k = ct.tk, tkQ = s => s?.split('|')[0] || '111, 112'; if (c.loai === 'BH') return [['Nợ', k.phai_thu, c.tong], ['Có', k.doanh_thu, c.tien], ...(c.thue ? [['Có', k.thue_ra, c.thue]] : [])];
-  if (c.loai === 'HM') return [...(c.thue ? [['Nợ', k.thue_vao, c.thue]] : []), ['Nợ', '152 (đã ghi ở phiếu nhập)', c.tien], ['Có', k.phai_tra, c.tong]];
+  if (c.loai === 'HM') return [...(c.thue ? [['Nợ', k.thue_vao, c.thue]] : []), ['Nợ', c.tk_cp || '152 (đã ghi ở phiếu nhập)', c.tien], ['Có', k.phai_tra, c.tong]];
   if (c.loai === 'PT') return [['Nợ', tkQ(c.noi), c.so_tien], ['Có', { THU_KHACH: k.phai_thu, NHAN_VAY: k.vay }[c.nghiep_vu] ?? c.tk_du, c.so_tien]];
   return [...(c.nghiep_vu === 'TRA_VAY' ? [['Nợ', k.vay, c.so_tien - c.lai], ...(c.lai ? [['Nợ', k.lai, c.lai]] : [])] : [['Nợ', { TRA_NCC: k.phai_tra, CHUYEN: tkQ(c.noi_den) }[c.nghiep_vu] ?? c.tk_du, c.so_tien]]), ['Có', tkQ(c.noi), c.so_tien]];
 }

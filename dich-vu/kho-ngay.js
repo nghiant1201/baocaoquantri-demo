@@ -1,8 +1,8 @@
-import { DatabaseSync } from 'node:sqlite'; import { tinhKho } from '../loi/kho-152.js'; import { dienDong } from '../loi/danh-muc-vt.js'; import { tinhChot, soKTMau } from '../loi/chot-ky.js'; import { ngayCuoiThang, thangCua } from '../loi/theo-ngay.js'; import { kiemBang, tongBang } from '../loi/tien-cong-no.js'; import { congBH, dsKhach, dsNCC, soCoPhieu, chuanMa, TU_PHIEU } from '../loi/chung-tu.js'; import { dungCT, loiSo, loiMoi, soMoi, nhacPhieu } from '../loi/kiem-chung-tu.js'; import { taoCTMau } from '../loi/chung-tu-mau.js';
+import { DatabaseSync } from 'node:sqlite'; import { tinhKho } from '../loi/kho-152.js'; import { dienDong } from '../loi/danh-muc-vt.js'; import { tinhChot, soKTMau } from '../loi/chot-ky.js'; import { ngayCuoiThang, thangCua } from '../loi/theo-ngay.js'; import { kiemBang, tongBang } from '../loi/tien-cong-no.js'; import { congBH, dsKhach, dsNCC, soCoPhieu, chuanMa, TU_PHIEU } from '../loi/chung-tu.js'; import { dungCT, loiSo, loiMoi, soMoi, nhacPhieu } from '../loi/kiem-chung-tu.js'; import { taoCTMau } from '../loi/chung-tu-mau.js'; import { LOAI_SX, loiSX, tomSX, dsLenh } from '../loi/san-xuat.js';
 export class LoiNhap extends Error {}
 const loi = s => { throw new LoiNhap(s); }, chu = (v, ten, dai = 100) => { const s = String(v ?? '').trim(); if (!s) loi(`Chưa nhập ${ten}.`); if (s.length > dai) loi(`${ten} dài quá ${dai} ký tự.`); return s; };
 
-export function moKho(tep, { ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd, cn, cnMau = [], ct = { khach_hang: [], ncc_them: {} } }) {
+export function moKho(tep, { dm = null, ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd, cn, cnMau = [], ct = { khach_hang: [], ncc_them: {} } }) {
   const db = new DatabaseSync(tep), nam = cauHinh.nam;
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
     CREATE TABLE IF NOT EXISTS nop(don_vi TEXT, ngay TEXT, lan INTEGER, nguoi TEXT, luc TEXT, PRIMARY KEY(don_vi, ngay));
@@ -28,7 +28,9 @@ export function moKho(tep, { ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd
   const napCN = () => { for (const x of cnMau) luuCN(x.don_vi, x.ngay, x.bang, x.dong, 'Số minh họa', 1); };
   const docCN = () => { const dc = new Set(db.prepare('SELECT * FROM cn_dc').all().map(x => `${x.don_vi}|${x.ngay}|${x.bang}`)), d = Map.groupBy(db.prepare('SELECT * FROM cn_dong ORDER BY don_vi, ngay, bang, stt').all(), x => `${x.don_vi}|${x.ngay}|${x.bang}`); return db.prepare('SELECT * FROM cn_nop').all().map(n => ({ ...n, lam_goc: !dc.has(`${n.don_vi}|${n.ngay}|${n.bang}`), dong: (d.get(`${n.don_vi}|${n.ngay}|${n.bang}`) ?? []).map(x => JSON.parse(x.du_lieu)) })); };
   const themCT = c => { const { don_vi, so_ct, loai, ngay, tep, nguoi, ...o } = c; return Number(db.prepare('INSERT INTO ct(don_vi,so_ct,loai,ngay,du_lieu,tep,nguoi,luc) VALUES(?,?,?,?,?,?,?,?)').run(don_vi, so_ct, loai, ngay, JSON.stringify(o), tep ?? 0, nguoi, luc()).lastInsertRowid); }, docCT = () => db.prepare('SELECT * FROM ct ORDER BY ngay, id').all().map(({ du_lieu, ...x }) => ({ ...JSON.parse(du_lieu), ...x }));
-  const napCT = () => { if (!ct.loai) return; const N = new Set(db.prepare('SELECT * FROM nop').all().filter(x => x.nguoi === 'Số minh họa').map(x => `${x.don_vi}|${x.ngay}`)); for (const c of taoCTMau(db.prepare('SELECT * FROM so').all().filter(s => N.has(`${s.don_vi}|${s.ngay}`)), cnMau, ct, congBH)) themCT({ ...c, nguoi: 'Số minh họa' }); };
+  const dsMau = () => { const M = x => x.nguoi === 'Số minh họa', N = new Set(db.prepare('SELECT * FROM nop').all().filter(M).map(x => `${x.don_vi}|${x.ngay}`)); return taoCTMau(db.prepare('SELECT * FROM so').all().filter(s => N.has(`${s.don_vi}|${s.ngay}`)), cnMau, ct, congBH, dmKho, docPhieu().filter(M)); };
+  const napCT = () => { if (ct.loai) for (const c of dsMau()) themCT({ ...c, nguoi: 'Số minh họa' }); };
+  const napSX = () => { if (!ct.sx) return; const cu = new Map(docCT().filter(c => c.nguoi === 'Số minh họa' && c.loai === 'BH' && !c.huy).map(c => [`${c.don_vi}|${c.ngay}|${c.bo_phan}|${c.tien}`, c])); for (const c of dsMau()) { if (LOAI_SX.includes(c.loai)) themCT({ ...c, nguoi: 'Số minh họa' }); else if (c.loai === 'BH') { const x = cu.get(`${c.don_vi}|${c.ngay}|${c.bo_phan}|${c.tien}`); if (x) { const { don_vi, so_ct, loai, ngay, ...o } = c; db.prepare('UPDATE ct SET du_lieu=? WHERE id=?').run(JSON.stringify({ ...o, so_hd: x.so_hd, ma_kh: x.ma_kh, han_tt: x.han_tt }), x.id); } } } };
   const napMau = (mau) => {
     for (const s of mau.so) db.prepare('INSERT INTO so VALUES(?,?,?,?,?)').run(s.don_vi, s.bo_phan, s.ngay, s.chi_tieu, s.gia_tri);
     for (const k of new Set(mau.so.map(s => `${s.don_vi}|${s.ngay}`))) db.prepare('INSERT INTO nop VALUES(?,?,1,?,?)').run(...k.split('|'), 'Số minh họa', luc());
@@ -36,14 +38,14 @@ export function moKho(tep, { ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd
     for (const p of mau.phieu) themPhieu(p, p.so_phieu); napCN(); napCT();
   };
   const themPhieu = (p, so) => {
-    const cd = dmKho.lenh.find(l => l.so === p.lenh)?.cong_doan ?? '', id = Number(db.prepare('INSERT INTO phieu(don_vi,so_phieu,loai,ngay,bo_phan,ncc,don_mua,lenh,bo_phan_cp,cong_doan,dien_giai,nguoi,luc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(p.don_vi, so, p.loai, p.ngay, p.bo_phan, p.ncc ?? '', p.don_mua ?? '', p.lenh ?? '', p.bo_phan_cp ?? '', cd, p.dien_giai ?? '', p.nguoi, luc()).lastInsertRowid);
+    const id = Number(db.prepare('INSERT INTO phieu(don_vi,so_phieu,loai,ngay,bo_phan,ncc,don_mua,lenh,bo_phan_cp,cong_doan,dien_giai,nguoi,luc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(p.don_vi, so, p.loai, p.ngay, p.bo_phan, p.ncc ?? '', p.don_mua ?? '', p.lenh ?? '', p.bo_phan_cp ?? '', '', p.dien_giai ?? '', p.nguoi, luc()).lastInsertRowid);
     for (const d of p.dong) { const t = dienDong(p, vatTu.find(x => x.ma === d.ma_vt), ch); db.prepare('INSERT INTO phieu_dong VALUES(?,?,?,?,?,?,?,?)').run(id, d.ma_vt, d.lo ?? '', d.so_luong, d.don_gia, t.tk_no, t.tk_co, t.nghiep_vu); } return id;
   };
   const docPhieu = dv => { const d = Map.groupBy(db.prepare('SELECT * FROM phieu_dong ORDER BY rowid').all(), x => x.phieu); return db.prepare(`SELECT * FROM phieu ${dv ? 'WHERE don_vi=?' : ''} ORDER BY ngay, id`).all(...(dv ? [dv] : [])).map(p => ({ ...p, dong: (d.get(p.id) ?? []).map(({ phieu, ...x }) => x) })); };
   const tonDau = dv => db.prepare('SELECT * FROM ton_dau WHERE don_vi=?').all(dv);
   if (!db.prepare('SELECT 1 FROM nop LIMIT 1').get() && !db.prepare('SELECT 1 FROM lich_su LIMIT 1').get()) gd(() => napMau(mau));
   if (!db.prepare('SELECT 1 FROM cn_nop LIMIT 1').get()) gd(napCN); // Kho đã có từ trước: chỉ thêm phần tiền, công nợ, không đụng số cũ.
-  if (!db.prepare('SELECT 1 FROM ct LIMIT 1').get()) gd(napCT);
+  if (!db.prepare('SELECT 1 FROM ct LIMIT 1').get()) gd(napCT); else if (!db.prepare('SELECT 1 FROM ct WHERE loai=? LIMIT 1').get('DM')) gd(napSX);
 
   const dangChot = (dv, t) => db.prepare('SELECT * FROM ban_chot WHERE don_vi=? AND thang=? AND mo_luc IS NULL').get(dv, t), conMo = (dv, t) => { if (dangChot(dv, t)) loi(`Tháng ${t} của ${kho[dv].ten} đã chốt. Muốn sửa phải mở lại kỳ ở trang Chốt kỳ.`); };
   const thangHop = t => Number.isInteger(t) && t >= thangCua(ch.mo_tu) && t <= 12 ? t : loi('Tháng không đúng.'), ban = r => { const { du_lieu, ...x } = r; return { ...x, ...JSON.parse(du_lieu) }; };
@@ -72,18 +74,18 @@ export function moKho(tep, { ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd
       const chon = (ma, ds, ten, bat) => { if (!ma) return bat ? loi(`Chưa chọn ${ten}.`) : undefined; return ds.find(x => (x.so ?? x.ma) === ma) ?? loi(`${ten[0].toUpperCase()}${ten.slice(1)} không có trong danh mục của ${bp}.`); }, cuaNM = ds => ds.filter(x => x.don_vi === v.ma && x.bo_phan === bp);
       const dm = laNM ? chon(b.don_mua, dmKho.don_mua.filter(x => x.don_vi === v.ma), 'đơn mua', can.includes('don_mua')) : undefined, ncc = laNM ? chon(dm?.ncc ?? b.ncc, dsNCC(ct, dmKho, dl), 'nhà cung cấp', can.includes('ncc')) : undefined;
       if (dm && b.ncc && b.ncc !== dm.ncc) loi('Nhà cung cấp không khớp với đơn mua.'); if (cho && b.lenh && b.bo_phan_cp) loi('Chỉ chọn lệnh sản xuất hoặc bộ phận, không chọn cả hai.');
-      const lenh = cho ? chon(b.lenh, cuaNM(dmKho.lenh), 'lệnh sản xuất', false) : undefined, cp = cho ? chon(b.bo_phan_cp, cuaNM(dmKho.bo_phan_cp), 'bộ phận', false) : undefined; if (cho && can.includes('noi_nhan') && !lenh && !cp) loi('Chưa chọn lệnh sản xuất hoặc bộ phận.');
+      const lenh = cho ? chon(b.lenh, cuaNM(dsLenh(dmKho, dl)), 'lệnh sản xuất', false) : undefined, cp = cho ? chon(b.bo_phan_cp, cuaNM(dmKho.bo_phan_cp), 'bộ phận', false) : undefined; if (cho && can.includes('noi_nhan') && !lenh && !cp) loi('Chưa chọn lệnh sản xuất hoặc bộ phận.');
       const dg = can.includes('dien_giai') || b.dien_giai ? chu(b.dien_giai, 'diễn giải', 200) : '';
       if (!Array.isArray(b.dong) || !b.dong.length) loi('Phiếu chưa có dòng vật tư nào.'); if (b.dong.length > 200) loi('Một phiếu tối đa 200 dòng.');
       const dong = b.dong.map((d, i) => { const x = vatTu.find(y => y.ma === d.ma_vt && y.nganh === v.nganh) ?? loi(`Dòng ${i + 1}: mã vật tư không có trong danh mục ngành ${v.nganh}.`); if (!x.con_dung && laNM) loi(`Dòng ${i + 1}: mã ${x.hien} đã ngừng dùng.`); const lo = x.quan_ly_lo ? chu(d.lo, `số lô ở dòng ${i + 1}`, 30) : ''; if (!x.quan_ly_lo && d.lo) loi(`Dòng ${i + 1}: mã ${x.hien} không quản lý lô.`); if (lo.includes('|')) loi(`Dòng ${i + 1}: số lô không dùng dấu |.`); if (!(d.so_luong > 0) || !isFinite(d.so_luong)) loi(`Dòng ${i + 1}: số lượng phải lớn hơn 0.`); if (b.loai === 'NM' && (!(d.don_gia > 0) || !isFinite(d.don_gia))) loi(`Dòng ${i + 1}: đơn giá phải lớn hơn 0.`); return { ma_vt: x.ma, lo, so_luong: d.so_luong, don_gia: b.loai === 'NM' ? d.don_gia : 0 }; });
       return { don_vi: v.ma, loai: b.loai, ngay, bo_phan: bp, ncc: ncc?.ma, don_mua: dm?.so, lenh: lenh?.so, bo_phan_cp: cp?.ma, dien_giai: dg, dong };
-  }, dauPhieu = p => `${p.loai}-${p.ngay.slice(2, 4)}${p.ngay.slice(5, 7)}-`, loiCT = (dl, v) => ct.loai ? loiSo(dl, ct, dmKho, v.ma, nam) : [];
+  }, dauPhieu = p => `${p.loai}-${p.ngay.slice(2, 4)}${p.ngay.slice(5, 7)}-`, loiCT = (dl, v) => ct.loai ? [...loiSo(dl, ct, dmKho, v.ma, nam), ...loiSX(dl, ct, dmKho, v.ma)] : [];
   const lapCT = (v, b) => {
     if (!Array.isArray(b.ds) || !b.ds.length) loi('Chưa có phiếu nào để lưu.'); if (b.ds.length > ct.toi_da_phieu) loi(`Mỗi lần tối đa ${ct.toi_da_phieu} phiếu.`); let dl = tatCa(), cu = loiCT(dl, v), so = 1e9;
     return b.ds.map(x => { try {
       x = Object(x); ngayHop(x.ngay, v.ma); let nm = null, th = dl; const nho = [];
-      if (x.loai === 'HM' && x.nhap && !x.phieu?.length) { const p = dungPhieu({ ...x.nhap, loai: 'NM', don_vi: v.ma, ngay: x.ngay, ncc: dsNCC(ct, dmKho, dl).find(y => chuanMa(y.ma) === chuanMa(x.ma_ncc))?.ma ?? x.ma_ncc }, v, dl); nm = { ...p, id: ++so, huy: 0, so_phieu: soMoi(dl.phieu, 'so_phieu', v.ma, dauPhieu(p)) }; th = { ...dl, phieu: [...dl.phieu, nm] }; x.nhap.dong.forEach((d, i) => { if (d.ten_hang) nho.push([String(d.ten_hang).slice(0, 200), p.dong[i].ma_vt]); }); x = { ...x, phieu: [nm.so_phieu] }; }
-      const o = dungCT(x, { v, bps: boPhan(v), ct, dmKho, dl: th, loi }), c = { ...o, don_vi: v.ma, id: ++so, huy: 0, so_ct: soMoi(dl.ct, 'so_ct', v.ma, dauPhieu(o)) }; th = { ...th, ct: [...th.ct, c] }; const sau = loiCT(th, v), m = loiMoi(cu, sau); if (m.length) loi(m[0]);
+      if (x.loai === 'HM' && x.nhap && !x.phieu?.length && !x.tk_cp) { const p = dungPhieu({ ...x.nhap, loai: 'NM', don_vi: v.ma, ngay: x.ngay, ncc: dsNCC(ct, dmKho, dl).find(y => chuanMa(y.ma) === chuanMa(x.ma_ncc))?.ma ?? x.ma_ncc }, v, dl); nm = { ...p, id: ++so, huy: 0, so_phieu: soMoi(dl.phieu, 'so_phieu', v.ma, dauPhieu(p)) }; th = { ...dl, phieu: [...dl.phieu, nm] }; x.nhap.dong.forEach((d, i) => { if (d.ten_hang) nho.push([String(d.ten_hang).slice(0, 200), p.dong[i].ma_vt]); }); x = { ...x, phieu: [nm.so_phieu] }; }
+      const o = dungCT(x, { v, bps: boPhan(v), ct, dmKho, dl: th, vatTu, loi }), c = { ...o, don_vi: v.ma, id: ++so, huy: 0, so_ct: soMoi(dl.ct, 'so_ct', v.ma, dauPhieu(o)) }; th = { ...th, ct: [...th.ct, c] }; const sau = loiCT(th, v), m = loiMoi(cu, sau); if (m.length) loi(m[0]);
       dl = th; cu = sau; return { nm, c, nho, nhac: nhacPhieu(dl, cn, c) };
     } catch (e) { if (e instanceof LoiNhap) return { loi: e.message }; throw e; } });
   };
@@ -102,7 +104,7 @@ export function moKho(tep, { ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd
       ghiLS(nguoi, v.ma, ngay, cu ? 'Sửa số trong ngày' : 'Nhập số trong ngày', cu ? truoc : null, soCu(v.ma, ngay)); return { lan: (cu?.lan ?? 0) + 1 };
     }),
     ghiPhieu: b => gd(() => {
-      const v = donVi(b.don_vi), nguoi = chu(b.nguoi, 'người nhập'), dl = tatCa(), cu = loiCT(dl, v), p = dungPhieu(b, v, dl); const so = soMoi(dl.phieu, 'so_phieu', v.ma, dauPhieu(p)), id = themPhieu({ ...p, nguoi }, so); kiemTon(v.ma); if (p.loai === 'NM') { const m = loiMoi(cu, loiCT(tatCa(), v)); if (m.length) loi(m[0]); } ghiLS(nguoi, v.ma, p.ngay, `${ch.loai_phieu[p.loai].ten}: ${so}`, null, p.dong); return { id, so_phieu: so };
+      const v = donVi(b.don_vi), nguoi = chu(b.nguoi, 'người nhập'), dl = tatCa(), cu = loiCT(dl, v), p = dungPhieu(b, v, dl); const so = soMoi(dl.phieu, 'so_phieu', v.ma, dauPhieu(p)), id = themPhieu({ ...p, nguoi }, so); kiemTon(v.ma); { const m = loiMoi(cu, loiCT(tatCa(), v)); if (m.length) loi(m[0]); } ghiLS(nguoi, v.ma, p.ngay, `${ch.loai_phieu[p.loai].ten}: ${so}`, null, p.dong); return { id, so_phieu: so };
     }),
     huyPhieu: b => gd(() => {
       const nguoi = chu(b.nguoi, 'người hủy'), ly = chu(b.ly_do, 'lý do hủy', 200), p = db.prepare('SELECT * FROM phieu WHERE id=?').get(b.id ?? 0) ?? loi('Không tìm thấy phiếu.'); if (p.huy) loi('Phiếu này đã hủy rồi.'); ngayHop(p.ngay, p.don_vi); const cu = loiCT(tatCa(), kho[p.don_vi]);
@@ -110,8 +112,13 @@ export function moKho(tep, { ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd
     }),
     ghiCT: b => gd(() => { const v = donVi(b.don_vi), nguoi = chu(b.nguoi, 'người nhập'), r = lapCT(v, b); r.forEach((x, i) => { if (x.loi) loi(r.length > 1 ? `Phiếu thứ ${i + 1}: ${x.loi}` : x.loi); });
       let tep = 0; if (b.tep) { const nd = String(b.tep.noi_dung ?? ''); if (!/^[A-Za-z0-9+/]+=*$/.test(nd)) loi('Tệp gốc không đọc được.'); if (nd.length > ct.toi_da_tep * 4 / 3 + 4) loi(`Tệp gốc lớn quá ${Math.round(ct.toi_da_tep / 1e6)} MB.`); tep = Number(db.prepare('INSERT INTO ct_tep(don_vi,ten,noi_dung,nguoi,luc) VALUES(?,?,?,?,?)').run(v.ma, chu(b.tep.ten, 'tên tệp', 200), nd, nguoi, luc()).lastInsertRowid); }
-      for (const { nm, c, nho } of r) { if (nm) { const { so_phieu, id, huy, ...p } = nm; themPhieu({ ...p, nguoi }, so_phieu); ghiLS(nguoi, v.ma, p.ngay, `${ch.loai_phieu.NM.ten}: ${so_phieu}`, null, p.dong); } for (const [t, m] of nho) db.prepare('INSERT INTO ma_hang VALUES(?,?,?,?) ON CONFLICT(nganh,ncc,ten_hang) DO UPDATE SET ma_vt=excluded.ma_vt').run(v.nganh, c.ma_ncc, t, m); const { id, huy, ...x } = c; themCT({ ...x, tep, nguoi }); ghiLS(nguoi, v.ma, c.ngay, `${ct.loai[c.loai].ten}: ${c.so_ct}`, null, [{ nhan: c.so_hd ? `Hóa đơn ${c.so_hd}` : 'Số tiền', gia_tri: c.tong ?? c.so_tien }]); }
+      for (const { nm, c, nho } of r) { if (nm) { const { so_phieu, id, huy, ...p } = nm; themPhieu({ ...p, nguoi }, so_phieu); ghiLS(nguoi, v.ma, p.ngay, `${ch.loai_phieu.NM.ten}: ${so_phieu}`, null, p.dong); } for (const [t, m] of nho) db.prepare('INSERT INTO ma_hang VALUES(?,?,?,?) ON CONFLICT(nganh,ncc,ten_hang) DO UPDATE SET ma_vt=excluded.ma_vt').run(v.nganh, c.ma_ncc, t, m); const { id, huy, ...x } = c; themCT({ ...x, tep, nguoi }); ghiLS(nguoi, v.ma, c.ngay, `${ct.loai[c.loai].ten}: ${c.so_ct}`, null, LOAI_SX.includes(c.loai) ? tomSX(c) : [{ nhan: c.so_hd ? `Hóa đơn ${c.so_hd}` : 'Số tiền', gia_tri: c.tong ?? c.so_tien }]); }
       return { ds: r.map(x => ({ so_ct: x.c.so_ct, so_phieu: x.nm?.so_phieu ?? '', nhac: x.nhac })) };
+    }),
+    suaCT: b => gd(() => {
+      const nguoi = chu(b.nguoi, 'người sửa'), dl = tatCa(), c = dl.ct.find(x => x.id === b.id) ?? loi('Không tìm thấy phiếu.'); if (c.huy) loi('Phiếu này đã hủy.'); if (!['DH', 'LS'].includes(c.loai)) loi('Loại phiếu này không sửa được, hãy hủy rồi nhập lại.'); if (c.luc !== b.luc) loi('Phiếu này vừa có người khác sửa. Bấm Tải lại để xem số mới.');
+      const v = donVi(c.don_vi), bo = { ...dl, ct: dl.ct.filter(x => x.id !== c.id) }, o = dungCT({ ...Object(b.phieu), loai: c.loai, ngay: c.ngay }, { v, bps: boPhan(v), ct, dmKho, dl: bo, vatTu, loi }), m = loiMoi(loiCT(dl, v), loiCT({ ...dl, ct: [...bo.ct, { ...c, ...o }] }, v)); if (m.length) loi(m[0]); const { loai, ngay, ...x } = o;
+      db.prepare('UPDATE ct SET du_lieu=?,nguoi=?,luc=? WHERE id=?').run(JSON.stringify(x), nguoi, luc(), c.id); ghiLS(nguoi, v.ma, c.ngay, `Sửa ${ct.loai[c.loai].ten.toLowerCase()} ${c.so_ct}`, tomSX(c), tomSX({ ...c, ...o })); return { so_ct: c.so_ct };
     }),
     kiemCT: b => ({ ds: lapCT(donVi(b.don_vi), b).map(x => ({ loi: x.loi ?? '', nhac: x.nhac ?? [] })) }),
     huyCT: b => gd(() => {
@@ -124,8 +131,8 @@ export function moKho(tep, { ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd
     }),
     docTep: id => db.prepare('SELECT * FROM ct_tep WHERE id=?').get(id) ?? loi('Không tìm thấy tệp.'),
     ghiGiaiTrinh: b => gd(() => {
-      const v = donVi(b.don_vi), t = Number.isInteger(b.thang) && b.thang >= 1 && b.thang <= 12 ? b.thang : loi('Tháng không đúng.'), nguoi = chu(b.nguoi, 'người ghi'), tt = cauHinh.trang_thai_giai_trinh;
-      const viec = Object.hasOwn(cauHinh.giai_trinh, b.ma) ? `giải trình ${b.ma}` : Object.hasOwn(tgd?.viec ?? {}, b.ma) ? tgd.viec[b.ma].ten.toLowerCase() : loi('Khoản này không nằm trong danh sách phải giải trình.');
+      const nhacNop = b.ma === 'THIEU_SO' && tgd?.thieu_so, v = nhacNop && dm && Object.hasOwn(dm.don_vi, b.don_vi) ? { ma: b.don_vi } : donVi(b.don_vi), t = Number.isInteger(b.thang) && b.thang >= 1 && b.thang <= 12 ? b.thang : loi('Tháng không đúng.'), nguoi = chu(b.nguoi, 'người ghi'), tt = cauHinh.trang_thai_giai_trinh;
+      const viec = nhacNop ? nhacNop.ten.toLowerCase() : Object.hasOwn(cauHinh.giai_trinh, b.ma) ? `giải trình ${b.ma}` : Object.hasOwn(tgd?.viec ?? {}, b.ma) ? tgd.viec[b.ma].ten.toLowerCase() : loi('Khoản này không nằm trong danh sách phải giải trình.');
       if (!tt.includes(b.trang_thai)) loi('Chọn trạng thái.'); const lam = b.trang_thai !== tt[0], nn = lam || b.nguyen_nhan ? chu(b.nguyen_nhan, 'nguyên nhân', 500) : '', pt = lam || b.phu_trach ? chu(b.phu_trach, 'người phụ trách') : '', han = b.han || (lam ? loi('Chưa chọn hạn xử lý.') : '');
       if (han && (!/^\d{4}-\d{2}-\d{2}$/.test(han) || isNaN(Date.parse(han)) || new Date(han + 'T00:00:00Z').toISOString().slice(0, 10) !== han)) loi('Hạn xử lý không đúng.');
       const cu = db.prepare('SELECT * FROM giai_trinh WHERE don_vi=? AND thang=? AND ma=?').get(v.ma, t, b.ma); if ((cu?.lan ?? 0) !== b.lan) loi('Khoản này vừa có người khác sửa. Đóng lại rồi mở ra để xem nội dung mới.');
@@ -146,7 +153,7 @@ export function moKho(tep, { ch, vatTu, kho, mau, mauDu, dmKho, cc, cauHinh, tgd
     khoiPhuc: () => gd(() => { xoaHet(); napMau(mau); return { ok: true }; }),
     napThuChot: () => gd(() => {
       xoaHet(); napMau(mauDu()); const N = 'Số minh họa', t = 10, nap = (v, hs) => { const T = tinh(v, t); ky.so(v, t, N, { dau: T.dauSo, o: soKTMau(T, cauHinh, hs) }); }, xn = (v, ds) => ds.forEach(m => ky.xacNhan(v, t, N, { bo_phan: m, dau: tinh(v, t).xacNhan.find(b => b.ma === m).dau }));
-      nap(kho.NHOM_SAT, 1.002); xn(kho.NHOM_SAT, cc.bo_phan.map(b => b.ma)); ky.chot(kho.NHOM_SAT, t, N, { dau: tinh(kho.NHOM_SAT, t).dau, ly_do: 'Lệch nhỏ do giá xuất, số minh họa' }); nap(kho.XNTL, 1.012); xn(kho.XNTL, ['KD', 'NS']); return { ok: true };
+      nap(kho.DV_GO3, 1.002); xn(kho.DV_GO3, cc.bo_phan.map(b => b.ma)); ky.chot(kho.DV_GO3, t, N, { dau: tinh(kho.DV_GO3, t).dau, ly_do: 'Lệch nhỏ do giá xuất, số minh họa' }); nap(kho.DV_GO1, 1.012); xn(kho.DV_GO1, ['KD', 'NS']); return { ok: true };
     })
   };
 }

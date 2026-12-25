@@ -82,9 +82,26 @@
   {
    "ma": "san_luong",
    "ten": "Sản lượng",
-   "dvt": "m³",
-   "kieu": "tong",
-   "truong": "m3",
+   "dvt": "theo ngành",
+   "kieu": "theo_nganh",
+   "nganh": {
+    "Gỗ": {
+     "dvt": "m³",
+     "truong": "m3"
+    },
+    "Đá": {
+     "dvt": "m²",
+     "truong": "m2"
+    },
+    "Viên nén": {
+     "dvt": "tấn",
+     "truong": "tan"
+    },
+    "Ô tô": {
+     "dvt": "xe",
+     "truong": "so_xe"
+    }
+   },
    "le": 1
   },
   {
@@ -97,20 +114,64 @@
   },
   {
    "ma": "so_cont",
-   "ten": "Số container",
+   "ten": "Container quy đổi",
    "dvt": "cont",
-   "kieu": "dem",
+   "kieu": "dem_chia",
    "truong": "container",
-   "le": 0
+   "theo": "m3",
+   "le": 1
   },
   {
    "ma": "don_gia",
    "ten": "Đơn giá bình quân",
-   "dvt": "triệu đồng/m³",
+   "dvt": "triệu đồng/đơn vị sản lượng",
    "kieu": "ti_le",
    "tu": "doanh_thu",
    "mau": "san_luong",
    "le": 2
+  }
+ ],
+ "mau_cot": [
+  {
+   "ten": "% trên tổng",
+   "cong_thuc": "{x} ÷ TỔNG({x})",
+   "hien": "pt",
+   "le": 1
+  },
+  {
+   "ten": "% tăng giảm so cùng kỳ",
+   "cong_thuc": "({x} − CÙNG KỲ({x})) ÷ CÙNG KỲ({x})",
+   "hien": "pt",
+   "le": 1
+  },
+  {
+   "ten": "Chênh lệch so cùng kỳ",
+   "cong_thuc": "{x} − CÙNG KỲ({x})",
+   "hien": "so"
+  },
+  {
+   "ten": "% đạt kế hoạch",
+   "cong_thuc": "{x} ÷ KẾ HOẠCH({x})",
+   "hien": "pt",
+   "le": 1
+  },
+  {
+   "ten": "Chênh lệch so kế hoạch",
+   "cong_thuc": "{x} − KẾ HOẠCH({x})",
+   "hien": "so"
+  },
+  {
+   "ten": "Lũy kế",
+   "cong_thuc": "LŨY KẾ({x})",
+   "hien": "so"
+  }
+ ],
+ "khong_doi_duoi": 0.05,
+ "cot_toi_da": 24,
+ "chieu_thua": [
+  {
+   "dong": "san_pham",
+   "cot": "nhom_hang"
   }
  ],
  "the_so": [

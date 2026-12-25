@@ -7,72 +7,72 @@
  },
  "quy_tac": [
   {
-   "don_vi": "XNTL",
+   "don_vi": "DV_GO1",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "XNTL",
+   "don_vi": "DV_GO1",
    "tu_ky": "2026-07",
    "nguon": "SAP"
   },
   {
-   "don_vi": "XN380",
+   "don_vi": "DV_DA1",
    "tu_ky": "2025-01",
    "nguon": "VERP"
   },
   {
-   "don_vi": "PTK",
+   "don_vi": "DV_VN1",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "GO_PTBD",
+   "don_vi": "DV_GO2",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "NHOM_SAT",
+   "don_vi": "DV_GO3",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "DA_BD",
+   "don_vi": "DV_DA2",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "TUAN_DAT",
+   "don_vi": "DV_DA3",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "NHON_HOA",
+   "don_vi": "DV_DA4",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "TA_BD",
+   "don_vi": "DV_DA5",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "TA_DN",
+   "don_vi": "DV_DA6",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "TOYOTA_BD",
+   "don_vi": "DV_OTO1",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "TOYOTA_DN",
+   "don_vi": "DV_OTO2",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   },
   {
-   "don_vi": "BDS_BD",
+   "don_vi": "DV_BDS1",
    "tu_ky": "2025-01",
    "nguon": "EXCEL"
   }

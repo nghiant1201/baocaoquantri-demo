@@ -9,6 +9,11 @@ export function phanKeHoach(ngay, ch) {
   const m = thangCua(ngay), lam = lichThang(+ngay.slice(0, 4), m, ch).filter(d => d.lam), qua = lam.filter(d => d.ngay <= ngay).length, w = ch.trong_so_thang, tong = w.reduce((a, b) => a + b, 0);
   return { tongNgay: lam.length, daQua: qua, thang: w[m - 1] / tong, thangDen: w[m - 1] / tong * qua / lam.length, namDen: (w.slice(0, m - 1).reduce((a, b) => a + b, 0) + w[m - 1] * qua / lam.length) / tong };
 }
+
+/** Các ngày đã đủ số: mọi nhà máy có kế hoạch sản lượng đều đã nhập sản lượng (hoặc ghi không sản xuất). Đơn vị không sản xuất thì có phiếu bất kỳ là đủ. */
+export function ngayDu(v, so, ch) {
+  if (ch.khong_san_xuat?.includes(v.nganh)) return new Set(so.map(d => d.ngay)); const bps = [...new Set(v.la.filter(d => d.tk === 'SL' && d.kh).map(d => d.bo_phan))], r = new Map(); for (const d of so) if (!d.chi_phieu) { if (!r.has(d.ngay)) r.set(d.ngay, new Set()); r.get(d.ngay).add(d.bo_phan); } return new Set([...r].filter(([, x]) => bps.every(b => x.has(b))).map(([g]) => g));
+}
 export function apNgay(kho, dl, ngay, ch, vatTu) {
   const nam = +ngay.slice(0, 4), m = thangCua(ngay), ra = {};
   for (const v of Object.values(kho)) {
@@ -19,7 +24,7 @@ export function apNgay(kho, dl, ngay, ch, vatTu) {
     for (let t = thangCua(ch.mo_tu); t <= m; t++) {
       for (const d of la) d.th[t - 1] = null;
       if (kyChot(t)) { for (const { gia_tri, don_vi, ...x } of kyChot(t).la) cong(d => ['tk', 'tk_con', 'nhanh', 'khoan_muc', 'nhom', 'bo_phan'].every(f => d[f] === x[f]), x, t - 1, gia_tri); continue; }
-      const k = t - 1, dau = `${nam}-${hai(t)}-01`, den = t === m ? ngay : ngayCuoiThang(nam, t), trong = d => d.ngay >= dau && d.ngay <= den, sT = so.filter(trong), xT = dong.filter(trong), lam = lichThang(nam, t, ch).filter(d => d.lam), coSo = new Set(sT.filter(d => !d.chi_phieu).map(d => d.ngay)), soNgay = lam.filter(d => coSo.has(d.ngay)).length;
+      const k = t - 1, dau = `${nam}-${hai(t)}-01`, den = t === m ? ngay : ngayCuoiThang(nam, t), trong = d => d.ngay >= dau && d.ngay <= den, sT = so.filter(trong), xT = dong.filter(trong), lam = lichThang(nam, t, ch).filter(d => d.lam), coSo = ngayDu(v, sT, ch), soNgay = lam.filter(d => coSo.has(d.ngay)).length;
       const lay = (ma, bp) => sT.filter(d => d.chi_tieu === ma && d.bo_phan === bp).reduce((a, d) => a + d.gia_tri, 0), khThang = d => d.kh * ch.trong_so_thang[k] / ch.trong_so_thang.reduce((a, b) => a + b, 0);
       if (sT.length) for (const bp of new Set(sT.map(d => d.bo_phan))) {
         const TEN = 'Theo ngày, chưa chia nhóm hàng'; cong(d => d.tk === '511' && d.bo_phan === bp && d.khoan_muc === TEN, { tk: '511', khoan_muc: TEN, nhom: TEN, bo_phan: bp }, k, lay('doanh_thu', bp));

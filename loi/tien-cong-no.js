@@ -1,5 +1,5 @@
 import { kiemTra } from './nhap-lieu.js';
-import { themNgay } from './ngay-thang.js'; import { soDen } from './chung-tu.js'; export { themNgay };
+import { themNgay } from './ngay-thang.js'; import { soDen } from './chung-tu.js'; export { themNgay, soDen };
 const vn = d => d.split('-').reverse().join('/'), cachNgay = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 /** bang: các dòng ô thô, có dòng tiêu đề là tên hoặc mã cột. Lỗi trả về theo số dòng của bảng đó. */
 export function kiemBang(cn, ma, bang, ngay) {

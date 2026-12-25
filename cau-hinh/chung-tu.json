@@ -20,10 +20,10 @@
   "lai": "635"
  },
  "mst_don_vi": {
-  "XNTL": "9900000001",
-  "NHOM_SAT": "9900000002",
-  "DA_BD": "9900000003",
-  "TOYOTA_BD": "9900000004"
+  "DV_GO1": "9900000001",
+  "DV_GO3": "9900000002",
+  "DV_DA2": "9900000003",
+  "DV_OTO1": "9900000004"
  },
  "khach_hang": [
   {
@@ -77,6 +77,24 @@
   "PC": {
    "ten": "Phiếu chi",
    "thu_tu": 3
+  },
+  "DH": {
+   "ten": "Đơn hàng bán"
+  },
+  "LS": {
+   "ten": "Lệnh sản xuất"
+  },
+  "DM": {
+   "ten": "Định mức vật tư"
+  },
+  "SL": {
+   "ten": "Sản lượng công đoạn"
+  },
+  "XC": {
+   "ten": "Đếm hàng ở xưởng"
+  },
+  "MH": {
+   "ten": "Mặt hàng mới"
   }
  },
  "nghiep_vu": {
@@ -127,8 +145,125 @@
    "811": "Chi phí khác"
   }
  },
+ "tk_dich_vu": {
+  "627": "Chi phí nhà máy",
+  "641": "Chi phí xuất hàng, bán hàng",
+  "642": "Chi phí quản lý"
+ },
+ "sx": {
+  "bat_buoc_don": false,
+  "vuot_don": 0,
+  "vuot_lenh": 0.1,
+  "sap_den_han": 7,
+  "cong_doan": {
+   "DV_GO1": [
+    {
+     "ten": "Phôi",
+     "muc": 0.45
+    },
+    {
+     "ten": "Tinh chế",
+     "muc": 0.75
+    },
+    {
+     "ten": "Hoàn thiện",
+     "muc": 1
+    }
+   ],
+   "DV_GO3": [
+    {
+     "ten": "Cắt, hàn",
+     "muc": 0.5
+    },
+    {
+     "ten": "Sơn",
+     "muc": 0.8
+    },
+    {
+     "ten": "Hoàn thiện",
+     "muc": 1
+    }
+   ],
+   "DV_DA2": [
+    {
+     "ten": "Xẻ đá",
+     "muc": 0.5
+    },
+    {
+     "ten": "Mài",
+     "muc": 0.8
+    },
+    {
+     "ten": "Hoàn thiện",
+     "muc": 1
+    }
+   ]
+  },
+  "mat_hang": [
+   {
+    "ma": "SP-G1-01",
+    "don_vi": "DV_GO1",
+    "ten": "Bàn gỗ ngoài trời",
+    "dvt": "bộ",
+    "quy_doi": 0.1,
+    "gia_ban": 1000000,
+    "nhan_cong": 147000,
+    "chung": 40000
+   },
+   {
+    "ma": "SP-G1-02",
+    "don_vi": "DV_GO1",
+    "ten": "Ghế gỗ ngoài trời",
+    "dvt": "bộ",
+    "quy_doi": 0.1,
+    "gia_ban": 1000000,
+    "nhan_cong": 147000,
+    "chung": 40000
+   },
+   {
+    "ma": "SP-G3-01",
+    "don_vi": "DV_GO3",
+    "ten": "Bàn khung nhôm",
+    "dvt": "bộ",
+    "quy_doi": 0.1,
+    "gia_ban": 1000000,
+    "nhan_cong": 147000,
+    "chung": 40000
+   },
+   {
+    "ma": "SP-G3-02",
+    "don_vi": "DV_GO3",
+    "ten": "Ghế khung sắt",
+    "dvt": "bộ",
+    "quy_doi": 0.1,
+    "gia_ban": 1000000,
+    "nhan_cong": 147000,
+    "chung": 40000
+   },
+   {
+    "ma": "SP-D2-01",
+    "don_vi": "DV_DA2",
+    "ten": "Đá ốp lát",
+    "dvt": "m2",
+    "quy_doi": 0.02,
+    "gia_ban": 200000,
+    "nhan_cong": 29000,
+    "chung": 8000
+   },
+   {
+    "ma": "SP-D2-02",
+    "don_vi": "DV_DA2",
+    "ten": "Đá bậc thềm",
+    "dvt": "m2",
+    "quy_doi": 0.02,
+    "gia_ban": 200000,
+    "nhan_cong": 29000,
+    "chung": 8000
+   }
+  ]
+ },
  "tep": {
-  "tieu_de": "PHIẾU BÁN HÀNG, MUA HÀNG, THU, CHI",
+  "tieu_de": "ĐƠN HÀNG, BÁN, MUA, THU, CHI, SẢN LƯỢNG, ĐỊNH MỨC",
   "toi_da_dong": 2000,
   "huong_dan": [
    "Mỗi dòng hàng một dòng. Các dòng cùng số hóa đơn được gộp thành một phiếu.",
@@ -136,9 +271,76 @@
    "Sheet không dùng thì để trống. Mã khách, nhà cung cấp, vật tư, đơn mua phải có trong danh mục."
   ],
   "bang": {
+   "DON": {
+    "ten": "Đơn hàng",
+    "mo_ta": "Mỗi mặt hàng một dòng. Các dòng cùng khách, cùng số đơn của khách được gộp thành một đơn.",
+    "khoa": [],
+    "cot": [
+     {
+      "ma": "so_po",
+      "ten": "Số đơn của khách",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ngay",
+      "ten": "Ngày nhận đơn",
+      "bat_buoc": true,
+      "kieu": "Ngày"
+     },
+     {
+      "ma": "ma_kh",
+      "ten": "Mã khách",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "bo_phan",
+      "ten": "Nhà máy làm",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ngay_giao",
+      "ten": "Ngày giao",
+      "bat_buoc": true,
+      "kieu": "Ngày",
+      "sau_cot": "ngay"
+     },
+     {
+      "ma": "ma_hang",
+      "ten": "Mã mặt hàng",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "so_luong",
+      "ten": "Số lượng",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "duong": true
+     },
+     {
+      "ma": "don_gia",
+      "ten": "Đơn giá chưa thuế (đồng)",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "duong": true
+     },
+     {
+      "ma": "thue_suat",
+      "ten": "Thuế suất (%)",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "khong_am": true
+     }
+    ]
+   },
    "BAN": {
     "ten": "Bán hàng",
-    "mo_ta": "Nợ 131 / Có 511, 3331. Đơn giá chưa thuế.",
+    "mo_ta": "Nợ 131 / Có 511, 3331. Đơn giá chưa thuế. Có số đơn hàng thì ghi cả mã mặt hàng.",
     "khoa": [],
     "cot": [
      {
@@ -205,6 +407,16 @@
       "ten": "Hạn thanh toán",
       "kieu": "Ngày",
       "sau_cot": "ngay"
+     },
+     {
+      "ma": "don_hang",
+      "ten": "Số đơn hàng",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ma_hang",
+      "ten": "Mã mặt hàng",
+      "kieu": "Chữ"
      }
     ]
    },
@@ -434,6 +646,90 @@
       "ten": "Nội dung",
       "kieu": "Chữ",
       "rong": 34
+     }
+    ]
+   },
+   "SAN_LUONG": {
+    "ten": "Sản lượng",
+    "mo_ta": "Mỗi lệnh, mỗi công đoạn một dòng. Công đoạn cuối là nhập kho thành phẩm.",
+    "khoa": [],
+    "cot": [
+     {
+      "ma": "ngay",
+      "ten": "Ngày",
+      "bat_buoc": true,
+      "kieu": "Ngày"
+     },
+     {
+      "ma": "bo_phan",
+      "ten": "Nhà máy",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "lenh",
+      "ten": "Lệnh sản xuất",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "cong_doan",
+      "ten": "Công đoạn",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "dat",
+      "ten": "Số đạt",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "khong_am": true
+     },
+     {
+      "ma": "hong",
+      "ten": "Số hỏng",
+      "kieu": "Số",
+      "nghin": true,
+      "khong_am": true
+     }
+    ]
+   },
+   "DINH_MUC": {
+    "ten": "Định mức",
+    "mo_ta": "Lượng vật tư cho một sản phẩm. Đổi định mức thì ghi ngày áp dụng mới, bản cũ vẫn giữ.",
+    "khoa": [],
+    "cot": [
+     {
+      "ma": "ma_hang",
+      "ten": "Mã mặt hàng",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ngay",
+      "ten": "Áp dụng từ ngày",
+      "bat_buoc": true,
+      "kieu": "Ngày"
+     },
+     {
+      "ma": "cong_doan",
+      "ten": "Công đoạn",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ma_vt",
+      "ten": "Mã vật tư",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "so_luong",
+      "ten": "Số lượng cho 1 sản phẩm",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "duong": true
      }
     ]
    }

@@ -1,37 +1,37 @@
 {
  "noi_nhap": [
   {
-   "don_vi": "XNTL",
+   "don_vi": "DV_GO1",
    "cong_ty": "9100",
    "plant": "9101",
    "bo_phan": "Nhà máy A"
   },
   {
-   "don_vi": "XNTL",
+   "don_vi": "DV_GO1",
    "cong_ty": "9100",
    "plant": "9102",
    "bo_phan": "Nhà máy B"
   },
   {
-   "don_vi": "NHOM_SAT",
+   "don_vi": "DV_GO3",
    "cong_ty": "9300",
    "plant": "9301",
    "bo_phan": "Nhà máy A"
   },
   {
-   "don_vi": "NHOM_SAT",
+   "don_vi": "DV_GO3",
    "cong_ty": "9300",
    "plant": "",
    "bo_phan": "Nhà máy B"
   },
   {
-   "don_vi": "DA_BD",
+   "don_vi": "DV_DA2",
    "cong_ty": "",
    "plant": "",
    "bo_phan": "Nhà máy A"
   },
   {
-   "don_vi": "DA_BD",
+   "don_vi": "DV_DA2",
    "cong_ty": "",
    "plant": "",
    "bo_phan": "Nhà máy B"
@@ -49,181 +49,297 @@
  ],
  "don_mua": [
   {
-   "so": "DM-TL-01",
-   "don_vi": "XNTL",
-   "ncc": "NCC-01"
+   "so": "DM-G1-01",
+   "don_vi": "DV_GO1",
+   "ncc": "NCC-01",
+   "dong": [
+    {
+     "ma_vt": "GO-KEO",
+     "don_gia": 2600000
+    },
+    {
+     "ma_vt": "VAN-TEAK",
+     "don_gia": 15000000
+    },
+    {
+     "ma_vt": "SON-LOT",
+     "don_gia": 70000
+    },
+    {
+     "ma_vt": "KEO-GHEP",
+     "don_gia": 60000
+    }
+   ]
   },
   {
-   "so": "DM-TL-02",
-   "don_vi": "XNTL",
-   "ncc": "NCC-02"
+   "so": "DM-G1-02",
+   "don_vi": "DV_GO1",
+   "ncc": "NCC-02",
+   "dong": [
+    {
+     "ma_vt": "GO-BD",
+     "don_gia": 3000000
+    },
+    {
+     "ma_vt": "SON-MAU",
+     "don_gia": 90000
+    },
+    {
+     "ma_vt": "BB-THUNG",
+     "don_gia": 25000
+    },
+    {
+     "ma_vt": "INOX-01",
+     "don_gia": 85000
+    }
+   ]
   },
   {
-   "so": "DM-NS-01",
-   "don_vi": "NHOM_SAT",
-   "ncc": "NCC-01"
+   "so": "DM-G3-01",
+   "don_vi": "DV_GO3",
+   "ncc": "NCC-01",
+   "dong": [
+    {
+     "ma_vt": "GO-KEO",
+     "don_gia": 2600000
+    },
+    {
+     "ma_vt": "VAN-TEAK",
+     "don_gia": 15000000
+    },
+    {
+     "ma_vt": "SON-LOT",
+     "don_gia": 70000
+    },
+    {
+     "ma_vt": "KEO-GHEP",
+     "don_gia": 60000
+    }
+   ]
   },
   {
-   "so": "DM-NS-02",
-   "don_vi": "NHOM_SAT",
-   "ncc": "NCC-02"
+   "so": "DM-G3-02",
+   "don_vi": "DV_GO3",
+   "ncc": "NCC-02",
+   "dong": [
+    {
+     "ma_vt": "GO-BD",
+     "don_gia": 3000000
+    },
+    {
+     "ma_vt": "SON-MAU",
+     "don_gia": 90000
+    },
+    {
+     "ma_vt": "BB-THUNG",
+     "don_gia": 25000
+    },
+    {
+     "ma_vt": "INOX-01",
+     "don_gia": 85000
+    }
+   ]
   },
   {
-   "so": "DM-DB-01",
-   "don_vi": "DA_BD",
-   "ncc": "NCC-01"
+   "so": "DM-D2-01",
+   "don_vi": "DV_DA2",
+   "ncc": "NCC-01",
+   "dong": [
+    {
+     "ma_vt": "DA-KHOI",
+     "don_gia": 7000000
+    },
+    {
+     "ma_vt": "DA-TAM",
+     "don_gia": 600000
+    },
+    {
+     "ma_vt": "DA-BB",
+     "don_gia": 40000
+    },
+    {
+     "ma_vt": "DA-VT",
+     "don_gia": 50000
+    }
+   ]
   },
   {
-   "so": "DM-DB-02",
-   "don_vi": "DA_BD",
-   "ncc": "NCC-02"
+   "so": "DM-D2-02",
+   "don_vi": "DV_DA2",
+   "ncc": "NCC-02",
+   "dong": [
+    {
+     "ma_vt": "DA-BOT",
+     "don_gia": 2500000
+    },
+    {
+     "ma_vt": "DA-HC",
+     "don_gia": 50000
+    },
+    {
+     "ma_vt": "DA-LUOI",
+     "don_gia": 900000
+    }
+   ]
   }
  ],
  "lenh": [
   {
-   "so": "LSX-TLA-01",
-   "don_vi": "XNTL",
+   "so": "LSX-G1A-01",
+   "don_vi": "DV_GO1",
    "bo_phan": "Nhà máy A",
-   "cong_doan": "Phôi"
+   "ma_hang": "SP-G1-01",
+   "so_luong": 6000
   },
   {
-   "so": "LSX-TLA-02",
-   "don_vi": "XNTL",
+   "so": "LSX-G1A-02",
+   "don_vi": "DV_GO1",
    "bo_phan": "Nhà máy A",
-   "cong_doan": "Hoàn thiện"
+   "ma_hang": "SP-G1-02",
+   "so_luong": 6000
   },
   {
-   "so": "LSX-TLB-01",
-   "don_vi": "XNTL",
+   "so": "LSX-G1B-01",
+   "don_vi": "DV_GO1",
    "bo_phan": "Nhà máy B",
-   "cong_doan": "Phôi"
+   "ma_hang": "SP-G1-01",
+   "so_luong": 4000
   },
   {
-   "so": "LSX-TLB-02",
-   "don_vi": "XNTL",
+   "so": "LSX-G1B-02",
+   "don_vi": "DV_GO1",
    "bo_phan": "Nhà máy B",
-   "cong_doan": "Hoàn thiện"
+   "ma_hang": "SP-G1-02",
+   "so_luong": 4000
   },
   {
-   "so": "LSX-NSA-01",
-   "don_vi": "NHOM_SAT",
+   "so": "LSX-G3A-01",
+   "don_vi": "DV_GO3",
    "bo_phan": "Nhà máy A",
-   "cong_doan": "Cắt, hàn"
+   "ma_hang": "SP-G3-01",
+   "so_luong": 2000
   },
   {
-   "so": "LSX-NSA-02",
-   "don_vi": "NHOM_SAT",
+   "so": "LSX-G3A-02",
+   "don_vi": "DV_GO3",
    "bo_phan": "Nhà máy A",
-   "cong_doan": "Hoàn thiện"
+   "ma_hang": "SP-G3-02",
+   "so_luong": 2000
   },
   {
-   "so": "LSX-NSB-01",
-   "don_vi": "NHOM_SAT",
+   "so": "LSX-G3B-01",
+   "don_vi": "DV_GO3",
    "bo_phan": "Nhà máy B",
-   "cong_doan": "Cắt, hàn"
+   "ma_hang": "SP-G3-01",
+   "so_luong": 1500
   },
   {
-   "so": "LSX-NSB-02",
-   "don_vi": "NHOM_SAT",
+   "so": "LSX-G3B-02",
+   "don_vi": "DV_GO3",
    "bo_phan": "Nhà máy B",
-   "cong_doan": "Hoàn thiện"
+   "ma_hang": "SP-G3-02",
+   "so_luong": 1500
   },
   {
-   "so": "LSX-DBA-01",
-   "don_vi": "DA_BD",
+   "so": "LSX-D2A-01",
+   "don_vi": "DV_DA2",
    "bo_phan": "Nhà máy A",
-   "cong_doan": "Xẻ đá"
+   "ma_hang": "SP-D2-01",
+   "so_luong": 21000
   },
   {
-   "so": "LSX-DBA-02",
-   "don_vi": "DA_BD",
+   "so": "LSX-D2A-02",
+   "don_vi": "DV_DA2",
    "bo_phan": "Nhà máy A",
-   "cong_doan": "Hoàn thiện"
+   "ma_hang": "SP-D2-02",
+   "so_luong": 21000
   },
   {
-   "so": "LSX-DBB-01",
-   "don_vi": "DA_BD",
+   "so": "LSX-D2B-01",
+   "don_vi": "DV_DA2",
    "bo_phan": "Nhà máy B",
-   "cong_doan": "Xẻ đá"
+   "ma_hang": "SP-D2-01",
+   "so_luong": 15000
   },
   {
-   "so": "LSX-DBB-02",
-   "don_vi": "DA_BD",
+   "so": "LSX-D2B-02",
+   "don_vi": "DV_DA2",
    "bo_phan": "Nhà máy B",
-   "cong_doan": "Hoàn thiện"
+   "ma_hang": "SP-D2-02",
+   "so_luong": 15000
   }
  ],
  "bo_phan_cp": [
   {
-   "ma": "BP-TLA-01",
+   "ma": "BP-G1A-01",
    "ten": "Bộ phận hoàn thiện",
-   "don_vi": "XNTL",
+   "don_vi": "DV_GO1",
    "bo_phan": "Nhà máy A"
   },
   {
-   "ma": "BP-TLA-02",
+   "ma": "BP-G1A-02",
    "ten": "Bộ phận kho, bao bì",
-   "don_vi": "XNTL",
+   "don_vi": "DV_GO1",
    "bo_phan": "Nhà máy A"
   },
   {
-   "ma": "BP-TLB-01",
+   "ma": "BP-G1B-01",
    "ten": "Bộ phận hoàn thiện",
-   "don_vi": "XNTL",
+   "don_vi": "DV_GO1",
    "bo_phan": "Nhà máy B"
   },
   {
-   "ma": "BP-TLB-02",
+   "ma": "BP-G1B-02",
    "ten": "Bộ phận kho, bao bì",
-   "don_vi": "XNTL",
+   "don_vi": "DV_GO1",
    "bo_phan": "Nhà máy B"
   },
   {
-   "ma": "BP-NSA-01",
+   "ma": "BP-G3A-01",
    "ten": "Bộ phận hoàn thiện",
-   "don_vi": "NHOM_SAT",
+   "don_vi": "DV_GO3",
    "bo_phan": "Nhà máy A"
   },
   {
-   "ma": "BP-NSA-02",
+   "ma": "BP-G3A-02",
    "ten": "Bộ phận kho, bao bì",
-   "don_vi": "NHOM_SAT",
+   "don_vi": "DV_GO3",
    "bo_phan": "Nhà máy A"
   },
   {
-   "ma": "BP-NSB-01",
+   "ma": "BP-G3B-01",
    "ten": "Bộ phận hoàn thiện",
-   "don_vi": "NHOM_SAT",
+   "don_vi": "DV_GO3",
    "bo_phan": "Nhà máy B"
   },
   {
-   "ma": "BP-NSB-02",
+   "ma": "BP-G3B-02",
    "ten": "Bộ phận kho, bao bì",
-   "don_vi": "NHOM_SAT",
+   "don_vi": "DV_GO3",
    "bo_phan": "Nhà máy B"
   },
   {
-   "ma": "BP-DBA-01",
+   "ma": "BP-D2A-01",
    "ten": "Bộ phận hoàn thiện",
-   "don_vi": "DA_BD",
+   "don_vi": "DV_DA2",
    "bo_phan": "Nhà máy A"
   },
   {
-   "ma": "BP-DBA-02",
+   "ma": "BP-D2A-02",
    "ten": "Bộ phận kho, bao bì",
-   "don_vi": "DA_BD",
+   "don_vi": "DV_DA2",
    "bo_phan": "Nhà máy A"
   },
   {
-   "ma": "BP-DBB-01",
+   "ma": "BP-D2B-01",
    "ten": "Bộ phận hoàn thiện",
-   "don_vi": "DA_BD",
+   "don_vi": "DV_DA2",
    "bo_phan": "Nhà máy B"
   },
   {
-   "ma": "BP-DBB-02",
+   "ma": "BP-D2B-02",
    "ten": "Bộ phận kho, bao bì",
-   "don_vi": "DA_BD",
+   "don_vi": "DV_DA2",
    "bo_phan": "Nhà máy B"
   }
  ]
