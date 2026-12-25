@@ -1,4 +1,14 @@
 {
+ "huong_dan": [
+  "Danh sách này nhập một lần khi bắt đầu dùng. Sau đó máy tự cộng dồn theo phiếu bán, mua, thu, chi, không phải nhập lại đầu mỗi tháng. Danh sách nhập sau chỉ để đối chiếu. Riêng Hạn mức vay và Thu chi khác có thay đổi thì cập nhật.",
+  "Mỗi sheet là toàn bộ các khoản còn lại tại ngày số liệu, tính bằng đồng, không ghi triệu đồng.",
+  "Cột tiêu đề đậm màu là bắt buộc, cột nhạt màu có thể để trống. Không đổi tên cột, tên sheet.",
+  "Danh sách không có khoản nào thì để trống các dòng, vẫn giữ sheet. Xóa sheet nào thì danh sách đó không được cập nhật.",
+  "Lấy số cuối ngày số liệu, sau khi đã ghi sổ hết các khoản thu, chi của ngày đó.",
+  "Phải thu, phải trả: ghi từng hóa đơn, không gộp theo khách. Biết khách hẹn trả ngày nào thì ghi Ngày dự kiến thu, vì dự báo tiền dựa vào cột này.",
+  "Thu chi khác: ghi các khoản sẽ thu, chi trong 30 ngày tới chưa có hóa đơn, như lương, thuế, bảo hiểm, điện.",
+  "Tự kiểm trước khi gửi: tổng sheet Tiền khớp số dư TK 111, 112, 113; Phải thu khớp TK 131; Phải trả khớp TK 331; Nợ vay khớp TK 341."
+ ],
  "cu_sau_ngay": 7,
  "toi_da_dong": 2000,
  "tuoi_no": [

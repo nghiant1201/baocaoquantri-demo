@@ -22,7 +22,12 @@ export function bangTTIn(cx, X) {
 
 const U = { nganh: '', dv: '', nguoi: '', ly: '', tu: 0, sua: null, bao: '' };
 export const chonNganhTT = (nganh, dv = '') => Object.assign(U, { nganh, dv, sua: null, bao: '' });
-export function veTrongTam(cx, el, { dh, xemKho }, lai) {
+/** Trang Trọng tâm trên thanh menu. */
+export function veTrangTrongTam(cx, ctx) {
+  const man = cx.$('#man'); man.className = ''; man.innerHTML = `<div class="canh"><b>Trọng tâm theo ngành:</b> chọn chỉ tiêu Ban Tổng giám đốc cần nhìn trước ở mỗi ngành. Đang dùng số minh họa, chưa có đăng nhập nên tên người đổi do người dùng tự ghi.</div><div id="tt"></div>`; const el = cx.$('#tt');
+  if (cx.layDL()) veTrongTam(cx, el, ctx); else el.innerHTML = '<section class="khung"><p>Chưa kết nối máy chủ nên chưa chọn được trọng tâm.</p></section>';
+}
+function veTrongTam(cx, el, { dh, xemKho }, lai) {
   const { H, so, luaChon, DM, TT, CAY, layDL, datDL } = cx, $ = cx.$, DL = layDL(), G = soTGD(cx, { dh, xemKho }), S = soDoLuong(cx, { dh, xemKho }), X = soTrongTam(cx, G, S), nay = DL.thang_nay; if (!DM.nganh.includes(U.nganh)) U.nganh = DM.nganh[0];
   const tu = U.tu >= nay ? U.tu : nay, o = { ...X.o, thang: tu }, dvN = Object.entries(DM.don_vi).filter(([, d]) => d.nganh === U.nganh); if (U.dv && !dvN.some(([m]) => m === U.dv)) U.dv = ''; const pham = { nganh: U.nganh, dv: U.dv }, chon = chonCho(o, pham), ten = U.dv ? DM.don_vi[U.dv].ten : `Ngành ${U.nganh}`;
   const s = U.sua ??= { nhom: chon.nhom, chon: [...chon.chi_tieu], muc: {} }, ds = X.dvs.filter(d => d.phan && (U.dv ? d.ma === U.dv : d.nganh === U.nganh)), tinh = Object.fromEntries(TT.chi_tieu.map(c => [c.ma, tinhTT(o, c.ma, ds, U.nganh)])), xepHang = [...TT.chi_tieu].sort((a, b) => (b.nhom === s.nhom) - (a.nhom === s.nhom)), dong = (DL.trong_tam ?? []).filter(r => r.pham_vi === (U.dv ? 'DON_VI' : 'NGANH') && r.ma === (U.dv || U.nganh)), moi = dong.at(-1);
