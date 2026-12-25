@@ -1,4 +1,4 @@
-import { chuanMa, dsKhach, ganNgung, gonTen } from './chung-tu.js'; import { ngayDung } from './ngay-thang.js'; import { layVT, nhomCua } from './danh-muc-vt.js';
+import { chuanMa, dsKhach, ganNgung, gonTen } from './chung-tu.js'; import { ngayDung } from './ngay-thang.js'; import { layVT, traVT } from './danh-muc-vt.js';
 const vn = d => d.split('-').reverse().join('/'), s1 = x => x.toLocaleString('vi-VN', { maximumFractionDigits: 3 }), TOI = 1e-6, tron = x => Math.round(x * 1e6) / 1e6;
 export const LOAI_SX = ['DH', 'LS', 'DM', 'SL', 'XC', 'MH'];
 const cua = (dl, loai, dv, ngay = '9999') => (dl?.ct ?? []).filter(c => c.loai === loai && !c.huy && (!dv || c.don_vi === dv) && c.ngay <= ngay);
@@ -33,8 +33,8 @@ export function tongDon(dl, ct, dmKho, ngay) {
 }
 /** Vật tư đã xuất cho sản xuất và số còn nằm ở xưởng theo lần đếm gần nhất. dong: kết quả tinhKho. */
 export function hangXuong(dl, dong, dv, bo_phan, ngay, vatTu = []) {
-  const N = nhomCua(vatTu), r = new Map(); for (const d of dong) if (d.bo_phan === bo_phan && d.ngay <= ngay && (d.loai === 'XS' || d.loai === 'NL')) { const x = r.get(d.nhom) ?? { ma_vt: d.nhom, sl: 0, gt: 0, con: null, ngay: '' }, k = d.loai === 'XS' ? 1 : -1; x.sl = tron(x.sl + k * d.sl); x.gt += k * d.gt; r.set(d.nhom, x); }
-  for (const c of cua(dl, 'XC', dv, ngay).filter(c => c.bo_phan === bo_phan).sort((a, b) => a.ngay.localeCompare(b.ngay) || a.id - b.id)) for (const [m, ds] of Map.groupBy(c.dong, d => N(d.ma_vt))) { const x = r.get(m); if (x) Object.assign(x, { con: tron(ds.reduce((a, d) => a + d.so_luong, 0)), ngay: c.ngay }); }
+  const { be, he } = traVT(vatTu), q = (m, s) => s * (he(m, ngay) ?? 1), r = new Map(); for (const d of dong) if (d.bo_phan === bo_phan && d.ngay <= ngay && (d.loai === 'XS' || d.loai === 'NL')) { const b = be(d.ma_vt, ngay), x = r.get(b) ?? { ma_vt: b, sl: 0, gt: 0, con: null, ngay: '' }, k = d.loai === 'XS' ? 1 : -1; x.sl = tron(x.sl + k * q(d.ma_vt, d.sl)); x.gt += k * d.gt; r.set(b, x); }
+  for (const c of cua(dl, 'XC', dv, ngay).filter(c => c.bo_phan === bo_phan).sort((a, b) => a.ngay.localeCompare(b.ngay) || a.id - b.id)) for (const [m, ds] of Map.groupBy(c.dong, d => be(d.ma_vt, ngay))) { const x = r.get(m); if (x) Object.assign(x, { con: tron(ds.reduce((a, d) => a + q(d.ma_vt, d.so_luong), 0)), ngay: c.ngay }); }
   return [...r.values()].map(x => ({ ...x, gt_con: x.con === null || !(x.sl > 0) ? null : Math.round(x.gt / x.sl * x.con) }));
 }
 /** Các phiếu không khớp nhau: giao quá đơn, công đoạn sau nhiều hơn công đoạn trước, đếm nhiều hơn số đã xuất, lệnh đã hủy mà còn dùng. */
@@ -48,7 +48,7 @@ export function loiSX(dl, ct, dmKho, dv, vatTu = []) {
     const cham = new Set(); for (const c of ds) for (const d of c.dong) { if (!lenh.has(d.lenh)) { loi.push(`${c.so_ct}: lệnh ${d.lenh} không còn.`); continue; } const x = cong.get(d.lenh) ?? cds.map(() => ({ dat: 0, hong: 0 })), i = cds.findIndex(y => y.ten === d.cong_doan); if (i < 0) continue; x[i].dat += d.dat; x[i].hong += d.hong; cong.set(d.lenh, x); cham.add(d.lenh); }
     for (const s of cham) cong.get(s).forEach((x, i, a) => { const lam = x.dat + x.hong, toi = i ? a[i - 1].dat : lenh.get(s).so_luong * (1 + ct.sx.vuot_lenh); if (lam > toi + TOI) loi.push(`Lệnh ${s}, đến ngày ${vn(ngay)}: ${cds[i].ten} làm ${s1(lam)}, ${i ? `${cds[i - 1].ten} mới xong ${s1(toi)}` : `lệnh cho phép tối đa ${s1(toi)}`}.`); });
   }
-  const px = (dl.phieu ?? []).filter(p => p.don_vi === dv && !p.huy && (p.loai === 'XS' || p.loai === 'NL')); const N = nhomCua(vatTu), tenVT = m => vatTu.find(x => x.ma === m)?.ten ?? m; for (const c of cua(dl, 'XC', dv)) for (const [m, ds] of Map.groupBy(c.dong, d => N(d.ma_vt))) { const d = { so_luong: tron(ds.reduce((a, x) => a + x.so_luong, 0)) }, da = px.filter(p => p.bo_phan === c.bo_phan && p.ngay <= c.ngay).reduce((a, p) => a + p.dong.filter(x => N(x.ma_vt) === m).reduce((b, x) => b + (p.loai === 'XS' ? 1 : -1) * x.so_luong, 0), 0); if (d.so_luong > da + TOI) loi.push(`${c.so_ct}: đếm còn ${s1(d.so_luong)} ${tenVT(m)} ở ${c.bo_phan}, nhiều hơn số đã xuất ${s1(Math.max(0, da))}.`); }
+  const px = (dl.phieu ?? []).filter(p => p.don_vi === dv && !p.huy && (p.loai === 'XS' || p.loai === 'NL')); const { be, he } = traVT(vatTu), tenVT = m => vatTu.find(x => x.ma === m)?.ten ?? m; for (const c of cua(dl, 'XC', dv)) for (const [m, ds] of Map.groupBy(c.dong, d => be(d.ma_vt, c.ngay))) { const q = x => x.so_luong * (he(x.ma_vt, c.ngay) ?? 1), d = { so_luong: tron(ds.reduce((a, x) => a + q(x), 0)) }, da = px.filter(p => p.bo_phan === c.bo_phan && p.ngay <= c.ngay).reduce((a, p) => a + p.dong.filter(x => be(x.ma_vt, c.ngay) === m).reduce((b, x) => b + (p.loai === 'XS' ? 1 : -1) * q(x), 0), 0); if (d.so_luong > da + TOI) loi.push(`${c.so_ct}: đếm còn ${s1(d.so_luong)} ${tenVT(m)} ở ${c.bo_phan}, nhiều hơn số đã xuất ${s1(Math.max(0, da))}.`); }
   return loi;
 }
 /** Tóm tắt một phiếu để ghi lịch sử. */

@@ -1,4 +1,17 @@
 {
+ "gan_nhom": {
+  "nguoi_gan": "Phòng NL-VT",
+  "nguoi_duyet": "Phòng Kế toán",
+  "can_duyet": true
+ },
+ "doi_ten_dvt": {
+  "EA": "cái",
+  "PC": "cái",
+  "ST": "cái",
+  "L": "lít",
+  "SET": "bộ",
+  "TO": "tấn"
+ },
  "noi_nhap": [
   {
    "don_vi": "DV_GO1",

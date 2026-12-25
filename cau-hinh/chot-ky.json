@@ -83,6 +83,12 @@
    "xu_ly": "ly_do"
   },
   {
+   "ma": "chua_xep",
+   "ten": "Mã vật tư phát sinh trong tháng đã có nhóm",
+   "chu": "NLVT",
+   "xu_ly": "ly_do"
+  },
+  {
    "ma": "511",
    "ten": "Doanh thu 511: sổ cái so với số nhập hằng ngày",
    "chu": "KD",

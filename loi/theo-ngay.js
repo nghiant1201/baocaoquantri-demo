@@ -19,7 +19,7 @@ export function apNgay(kho, dl, ngay, ch, vatTu) {
   for (const v of Object.values(kho)) {
     const so = dl.so.filter(d => d.don_vi === v.ma && d.ngay <= ngay), phieu = dl.phieu.filter(p => p.don_vi === v.ma && p.ngay <= ngay && !p.huy), chot = (dl.chot ?? []).filter(c => c.don_vi === v.ma), kyChot = t => chot.find(c => c.thang === t);
     if (!so.length && !phieu.length && !chot.length || m < thangCua(ch.mo_tu)) { ra[v.ma] = v; continue; }
-    const la = v.la.map(d => ({ ...d, th: [...d.th] })), dong = tinhKho({ tonDau: dl.ton_dau.filter(t => t.don_vi === v.ma), phieu, vatTu }).dong, vt = Object.fromEntries(vatTu.map(x => [x.ma, x])); let tam = null;
+    const la = v.la.map(d => ({ ...d, th: [...d.th] })), dong = tinhKho({ tonDau: dl.ton_dau.filter(t => t.don_vi === v.ma), phieu, vatTu, den: ngay }).dong, vt = Object.fromEntries(vatTu.map(x => [x.ma, x])); let tam = null;
     const cong = (tim, moi, k, x) => { let d = la.find(tim); if (!d) la.push(d = { don_vi: v.ten, tk_con: '', nhanh: '', nhom: '', bo_phan: '', kh: null, th: Array(12).fill(null), ...moi }); d.th[k] = (d.th[k] ?? 0) + x; };
     for (let t = thangCua(ch.mo_tu); t <= m; t++) {
       for (const d of la) d.th[t - 1] = null;
@@ -33,7 +33,7 @@ export function apNgay(kho, dl, ngay, ch, vatTu) {
         for (const d of la) if (d.bo_phan === bp && d.kh && ch.theo_san_luong.includes(d.tk) && khSL) d.th[k] = d.kh / khSL * lay('san_luong', bp);
       }
       if (soNgay) for (const d of la) if (d.kh && ch.theo_ngay_ke_hoach.includes(d.tk) && !(d.tk === '641' && d.khoan_muc === ch.khoan_muc_641_that)) d.th[k] = khThang(d) * soNgay / lam.length;
-      for (const x of xT) if (x.loai === 'XS' || x.loai === 'NL') { const q = vt[x.ma_vt]; cong(d => d.tk === '621' && d.bo_phan === x.bo_phan && d.nhanh === q.nhanh && d.khoan_muc === q.khoan_muc, { tk: '621', nhanh: q.nhanh, khoan_muc: q.khoan_muc, bo_phan: x.bo_phan }, k, x.loai === 'XS' ? x.gt : -x.gt); }
+      for (const x of xT) if (x.loai === 'XS' || x.loai === 'NL') { const q = vt[x.nhom] ?? vt[x.ma_vt]; cong(d => d.tk === '621' && d.bo_phan === x.bo_phan && d.nhanh === q.nhanh && d.khoan_muc === q.khoan_muc, { tk: '621', nhanh: q.nhanh, khoan_muc: q.khoan_muc, bo_phan: x.bo_phan }, k, x.loai === 'XS' ? x.gt : -x.gt); }
       const thieuNgay = lam.filter(d => d.ngay <= den && !coSo.has(d.ngay)).map(d => d.ngay), thieuXuat = [...coSo].filter(g => sT.some(d => d.ngay === g && d.chi_tieu === 'san_luong' && d.gia_tri > 0 && !phieu.some(p => p.loai === 'XS' && p.ngay === g && p.bo_phan === d.bo_phan))).sort();
       if (t === m) tam = { ngay, soNgay, tongNgay: lam.length, thieuNgay, thieuXuat };
     }

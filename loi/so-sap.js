@@ -1,0 +1,36 @@
+import { docNgay, docSo } from './nhap-lieu.js'; import { chuanMa } from './chung-tu.js';
+export const LOAI_SAP = { TD: 'Tồn đầu kỳ', NM: 'Nhập mua', XS: 'Xuất sản xuất', NL: 'Nhập lại', XK: 'Xuất khác' };
+export const COT_SAP = [['so_ct', 'Số chứng từ *', 18], ['ngay', 'Ngày *', 13], ['loai', 'Loại *', 18], ['bo_phan', 'Nhà máy *', 16], ['ma', 'Mã vật tư *', 16], ['ten', 'Tên vật tư *', 34], ['dvt', 'Đơn vị tính *', 13], ['tk152', 'TK 152 *', 15], ['so_luong', 'Số lượng *', 14], ['gia_tri', 'Số tiền (đồng) *', 18], ['lenh', 'Lệnh sản xuất', 18], ['quy_dvt', 'Đổi ra đơn vị', 14], ['quy_he', '1 đơn vị bằng bao nhiêu', 16]];
+const gon = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** Đọc tệp Excel: tìm dòng tiêu đề theo tên cột, thứ tự cột không quan trọng. */
+export function docTepSAP(bang) {
+  const r0 = bang.findIndex(r => r.some(x => gon(x) === 'ma vat tu') && r.some(x => gon(x) === 'so chung tu')); if (r0 < 0) throw new Error('Không thấy cột Số chứng từ và Mã vật tư. Dùng đúng tệp mẫu.');
+  const vt = COT_SAP.map(([k, t]) => [k, bang[r0].findIndex(x => gon(x) === gon(t)), t]), thieu = vt.filter(([, i, t]) => i < 0 && t.includes('*')); if (thieu.length) throw new Error(`Thiếu cột ${thieu.map(x => x[2].replace(' *', '')).join(', ')}.`);
+  const so = x => typeof x === 'number' ? x : /^-?\d{1,3}(\.\d{3})+$/.test(String(x).trim()) ? +String(x).trim().replaceAll('.', '') : docSo(x).so ?? String(x);
+  return bang.slice(r0 + 1).map((r, i) => ({ r, dong: r0 + 2 + i })).filter(({ r }) => r.some(x => String(x ?? '').trim())).map(({ r, dong }) => { const d = { dong }; for (const [k, i] of vt) { const x = i < 0 ? '' : r[i] ?? ''; d[k] = k === 'ngay' ? docNgay(x) ?? String(x) : ['so_luong', 'gia_tri', 'quy_he'].includes(k) ? (String(x).trim() === '' ? '' : so(x)) : String(x).trim(); } d.loai = Object.entries(LOAI_SAP).find(([, t]) => gon(t) === gon(d.loai))?.[0] ?? d.loai; return d; });
+}
+/** Trả về { phieu, moi, daCo, loi, tong, chuaXep, thieu }. moi: mã chưa có trong danh mục. daCo: chứng từ đã nạp lần trước, bỏ qua để không cộng hai lần. */
+export function gomSAP(ds, { v, bps, noiNhap, vatTu, phieuCu, lenhs, doiDvt = {}, moTu, kiemNgay, gom }) {
+  const loi = [], moi = new Map(), nhom = new Map(), daCo = new Set(), theoMa = new Map(vatTu.filter(x => !x.la_nhom && x.nganh === v.nganh).flatMap(x => [[chuanMa(x.ma), x], ...(x.ma_sap ? [[chuanMa(x.ma_sap), x]] : [])])), tkCo = new Set(vatTu.map(x => x.tk152).filter(Boolean)), lenhLa = new Set();
+  const cu = new Set(phieuCu.filter(p => p.tu_sap && !p.huy).map(p => p.so_phieu.replace(/\/\d+$/, ''))), dvt = s => { s = String(s ?? '').trim(); return doiDvt[s.toUpperCase()] ?? s.toLowerCase(); }, khacDvt = (a, b) => String(a).toLowerCase() !== String(b).toLowerCase();
+  ds.forEach((d, i) => { d = Object(d); const bao = s => { loi.push({ dong: d.dong ?? i + 1, noi_dung: s }); }, chu = (x, ten, dai) => { const s = String(x ?? '').trim(); if (!s) throw `chưa có ${ten}`; if (s.length > dai) throw `${ten} dài quá ${dai} ký tự`; return s; };
+    try {
+      const so_ct = chu(d.so_ct, 'số chứng từ', 40).replace(/[|/]/g, '-'), loai = Object.hasOwn(LOAI_SAP, d.loai) ? d.loai : (() => { throw `loại phải là ${Object.values(LOAI_SAP).join(', ')}`; })(); kiemNgay(d.ngay); if (loai === 'TD' && d.ngay !== moTu) throw `tồn đầu kỳ phải ghi ngày ${moTu.split('-').reverse().join('/')}`;
+      const bp = bps.find(b => gon(b) === gon(d.bo_phan)) ?? noiNhap.find(x => x.plant && x.plant === String(d.bo_phan).trim())?.bo_phan; if (!bp) throw `nhà máy "${d.bo_phan ?? ''}" không có ở ${v.ten}`;
+      const ma = chu(d.ma, 'mã vật tư', 40), ten = chu(d.ten, 'tên vật tư', 200), dv = dvt(chu(d.dvt, 'đơn vị tính', 20)), tk = String(d.tk152 ?? '').trim(); if (/[|]/.test(ma)) throw 'mã vật tư không dùng dấu |'; if (!/^152\d*$/.test(tk)) throw 'TK 152 không đúng';
+      for (const [x, t] of [[d.so_luong, 'số lượng'], [d.gia_tri, 'số tiền']]) if (typeof x !== 'number' || !isFinite(x)) throw `${t} không đúng`; if (!d.so_luong && !d.gia_tri) throw 'số lượng và số tiền đều bằng 0'; if (d.so_luong * d.gia_tri < 0) throw 'số lượng và số tiền phải cùng dấu';
+      const qd = String(d.quy_dvt ?? '').trim() ? dvt(d.quy_dvt) : ''; if (qd && !(d.quy_he > 0)) throw 'hệ số quy đổi phải lớn hơn 0';
+      const x = theoMa.get(chuanMa(ma)), m = moi.get(chuanMa(ma)), da = x ?? m; if (da) { if (khacDvt(da.dvt, dv)) throw `mã ${ma} trong danh mục tính bằng ${da.dvt}, tệp ghi ${dv}`; if (da.tk152 && da.tk152 !== tk) throw `mã ${ma} đang thuộc TK ${da.tk152}, tệp ghi ${tk}`; }
+      if (!da) moi.set(chuanMa(ma), { ma, ten, dvt: dv, nganh: v.nganh, tk152: tk, quy_doi: qd ? { [qd]: d.quy_he } : {}, gia: d.so_luong ? Math.round(d.gia_tri / d.so_luong) : 0 }); else if (qd && (m || x?.moi)) { const c = m ?? moi.get(chuanMa(ma)) ?? { ma: x.ma, ten: x.ten, dvt: x.dvt, nganh: x.nganh, tk152: x.tk152, quy_doi: { ...x.quy_doi }, gia: x.gia, cu: true }; c.quy_doi[qd] = d.quy_he; moi.set(chuanMa(ma), c); }
+      const s = `SAP-${so_ct}`; if (cu.has(s)) { daCo.add(so_ct); return; } const le = String(d.lenh ?? '').trim(), lenh = lenhs.find(l => chuanMa(l.so) === chuanMa(le) && l.bo_phan === bp)?.so ?? ''; if (le && !lenh) lenhLa.add(le);
+      const k = [d.ngay, loai, bp, lenh || le].join('|'), g = nhom.get(s) ?? new Map(); if (!g.has(k)) g.set(k, { don_vi: v.ma, ngay: d.ngay, loai, bo_phan: bp, lenh: ['XS', 'NL'].includes(loai) ? lenh : '', dien_giai: le && !lenh ? `Lệnh SAP ${le}` : '', dong: [] });
+      g.get(k).dong.push({ ma_vt: x?.ma ?? ma, lo: '', so_luong: d.so_luong, don_gia: d.so_luong ? d.gia_tri / d.so_luong : 0, gia_tri: Math.round(d.gia_tri) }); nhom.set(s, g);
+    } catch (e) { if (typeof e === 'string') bao(e); else if (e?.message && gom(e)) bao(e.message.replace(/\.$/, '')); else throw e; } });
+  const phieu = [...nhom].flatMap(([s, g]) => [...g.values()].map((p, i) => ({ ...p, so_phieu: i ? `${s}/${i + 1}` : s }))), tong = Object.fromEntries(Object.keys(LOAI_SAP).map(k => [k, phieu.filter(p => p.loai === k).reduce((a, p) => a + p.dong.reduce((b, d) => b + d.gia_tri, 0), 0)]));
+  return { phieu, moi: [...moi.values()], daCo: [...daCo], loi, tong, tkLa: [...new Set([...moi.values()].filter(m => !tkCo.has(m.tk152)).map(m => m.tk152))], lenhLa: [...lenhLa] };
+}
+/** Vài chứng từ minh họa để thử: hai mã chưa xếp nhóm có quy đổi, một mã thiếu quy đổi; tiền cố ý khác giá bình quân. */
+export function sapMau(v, vatTu, ngay, bps, lan) {
+  const tk = m => vatTu.find(x => x.ma === m)?.tk152 ?? '', A = [['99100000001', 'Sơn lót trắng gốc nước', 'lít', tk('N-SON'), 400, 27200000, 'kg', 1.2], ['99100000002', 'Vít đuôi cá 4x40', 'cái', tk('N-INOX'), 20000, 6800000, 'kg', .004], ['99100000003', 'Bộ bản lề gập', 'bộ', tk('N-INOX'), 500, 21000000, '', ''], ['99100000004', 'Thùng giấy nhỏ', 'cái', tk('N-BAO-BI'), 900, 11700000, '', '']];
+  if (v.nganh !== 'Gỗ' || A.some(x => !x[3])) return []; const D = (loai, so, tl, tg) => A.map(([ma, ten, dvt, tk152, sl, gt, quy_dvt, quy_he]) => ({ so_ct: `${so}${lan}`, ngay, loai, bo_phan: bps[0], ma, ten, dvt, tk152, so_luong: sl * tl, gia_tri: Math.round(gt * tg), lenh: '', quy_dvt, quy_he })); return [...D('NM', '50000', 1, 1), ...D('XS', '49000', .5, .53)].map((d, i) => ({ ...d, dong: i + 1 }));
+}

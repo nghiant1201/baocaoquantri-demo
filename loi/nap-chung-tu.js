@@ -1,6 +1,6 @@
 import { docTepTienNo } from './mau-tien-no.js'; import { docHoaDon } from './hoa-don-xml.js'; import { chuanHD, chuanMa, dsKhach, dsNCC, tienNM, banGoc } from './chung-tu.js';
 /** Phiếu nhập mua còn chờ hóa đơn của một nhà cung cấp. */
-export const phieuCho = (dl, dv, ncc, ngay = '9999') => { const co = new Set(dl.ct.filter(c => c.loai === 'HM' && !c.huy && c.don_vi === dv).flatMap(c => c.phieu)), g = banGoc(dl, dv, 'PHAI_TRA', ngay)?.ngay ?? ''; return dl.phieu.filter(p => p.don_vi === dv && p.loai === 'NM' && !p.huy && p.ngay <= ngay && p.ngay > g && !co.has(p.so_phieu) && (!ncc || chuanMa(p.ncc) === chuanMa(ncc))); };
+export const phieuCho = (dl, dv, ncc, ngay = '9999') => { const co = new Set(dl.ct.filter(c => c.loai === 'HM' && !c.huy && c.don_vi === dv).flatMap(c => c.phieu)), g = banGoc(dl, dv, 'PHAI_TRA', ngay)?.ngay ?? ''; return dl.phieu.filter(p => p.don_vi === dv && p.loai === 'NM' && !p.tu_sap && !p.huy && p.ngay <= ngay && p.ngay > g && !co.has(p.so_phieu) && (!ncc || chuanMa(p.ncc) === chuanMa(ncc))); };
 export function nhapXml(chu, { v, bps, ct, dmKho, dl }) {
   const h = docHoaDon(chu, ct.dung_sai), ta = ct.mst_don_vi[v.ma], xem = [], ban = h.ban.mst === ta, mua = h.mua.mst === ta;
   if (!ta) throw new Error(`Chưa khai mã số thuế của ${v.ten}.`); if (ban === mua) throw new Error(ban ? 'Người bán và người mua cùng mã số thuế, không nạp tự động được.' : `Hóa đơn không phải của ${v.ten}: bên bán ${h.ban.mst || 'không ghi'}, bên mua ${h.mua.mst || 'không ghi'}.`);

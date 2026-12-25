@@ -17,7 +17,7 @@ const THU_TU = { NM: 0, BH: 0, HM: 1, PT: 2, PC: 3 };
 /** Trả về { dong, goc, cap, soPhieu, loi, ung }; null nếu chưa có danh sách gốc. */
 export function soDen(dl, ct, dmKho, ma_dv, bang, ngay) {
   const g = banGoc(dl, ma_dv, bang, ngay); if (!g) return null; if (!TU_PHIEU.includes(bang)) return { dong: g.dong, goc: g, cap: g.ngay, soPhieu: 0, loi: [], ung: 0 };
-  const cua = x => x.don_vi === ma_dv && !x.huy && x.ngay > g.ngay && x.ngay <= ngay, ds = [...(dl.ct ?? []).filter(cua), ...(bang === 'PHAI_TRA' ? (dl.phieu ?? []).filter(p => p.loai === 'NM' && cua(p)) : [])].filter(c => chamBang(c).includes(bang)).sort((a, b) => a.ngay.localeCompare(b.ngay) || THU_TU[a.loai] - THU_TU[b.loai] || a.id - b.id);
+  const cua = x => x.don_vi === ma_dv && !x.huy && x.ngay > g.ngay && x.ngay <= ngay, ds = [...(dl.ct ?? []).filter(cua), ...(bang === 'PHAI_TRA' ? (dl.phieu ?? []).filter(p => p.loai === 'NM' && !p.tu_sap && cua(p)) : [])].filter(c => chamBang(c).includes(bang)).sort((a, b) => a.ngay.localeCompare(b.ngay) || THU_TU[a.loai] - THU_TU[b.loai] || a.id - b.id);
   const loi = [], r = new Map(), du = []; let ung = 0;
   if (bang === 'TIEN') {
     for (const d of g.dong) r.set(khoaTien(d), { ...d }); const doi = (c, k, x) => { const d = r.get(k); if (!d) return loi.push(`${c.so_ct}: quỹ, tài khoản "${k.split('|')[1]}" không có trong danh sách Tiền ngày ${vn(g.ngay)}.`); if (d.loai_tien !== 'VND') return loi.push(`${c.so_ct}: tài khoản ngoại tệ chưa dùng được cho phiếu thu, chi.`); d.so_du += x; if (x < 0 && ct.chan_am_tien && d.so_du < 0) loi.push(`${c.so_ct}: ${d.noi_giu} không đủ tiền ngày ${vn(c.ngay)}, thiếu ${tien(-d.so_du)} đồng.`); };

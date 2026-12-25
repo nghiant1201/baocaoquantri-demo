@@ -71,6 +71,14 @@
  ],
  "tk_phai_tra": "3319000047",
  "loai_phieu": {
+  "TD": {
+   "ten": "Tồn đầu kỳ từ SAP",
+   "no": "152",
+   "co": "",
+   "chieu": 1,
+   "nghiep_vu": "",
+   "bat_buoc": []
+  },
   "NM": {
    "ten": "Nhập mua hàng",
    "no": "152",
