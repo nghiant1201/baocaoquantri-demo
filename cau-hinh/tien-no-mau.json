@@ -1,0 +1,61 @@
+{
+ "ngay": "2027-10-18",
+ "don_vi": {
+  "XNTL": {
+   "tien": 6200,
+   "thu_30": 7800,
+   "chi_30": 9100,
+   "den_han_30": 8500,
+   "vay_ngan": 32000,
+   "vay_dai": 14000,
+   "han_muc": 40000,
+   "phai_thu": 15400,
+   "qua_han": 3100,
+   "ton_154": 5200,
+   "ton_155": 9800,
+   "ton_cham": 2400
+  },
+  "NHOM_SAT": {
+   "tien": 2900,
+   "thu_30": 3100,
+   "chi_30": 2600,
+   "den_han_30": 1200,
+   "vay_ngan": 5500,
+   "vay_dai": 2000,
+   "han_muc": 9000,
+   "phai_thu": 4100,
+   "qua_han": 300,
+   "ton_154": 900,
+   "ton_155": 2100,
+   "ton_cham": 150
+  },
+  "DA_BD": {
+   "tien": 4800,
+   "thu_30": 5200,
+   "chi_30": 4700,
+   "den_han_30": 2500,
+   "vay_ngan": 14000,
+   "vay_dai": 9000,
+   "han_muc": 20000,
+   "phai_thu": 13800,
+   "qua_han": 4600,
+   "ton_154": 2200,
+   "ton_155": 11500,
+   "ton_cham": 4900
+  },
+  "TOYOTA_BD": {
+   "tien": 7400,
+   "thu_30": 12500,
+   "chi_30": 11200,
+   "den_han_30": 6000,
+   "vay_ngan": 26000,
+   "vay_dai": 3000,
+   "han_muc": 35000,
+   "phai_thu": 3900,
+   "qua_han": 250,
+   "ton_154": 0,
+   "ton_155": 21500,
+   "ton_cham": 3200
+  }
+ }
+}

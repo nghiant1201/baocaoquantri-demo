@@ -21,7 +21,7 @@ export function kiemTra(bang, sheet) {
   bang.slice(0, 10).forEach((r, i) => { const k = khop(r), n = k.filter(Boolean).length; if (n && n >= diem) { vt = i; cot = k; diem = n; } });
   if (vt < 0) return { dong: [], loi: [{ dong: 0, cot: '', noi_dung: 'Không thấy dòng tiêu đề có mã cột của mẫu' }], soDong: 0 };
   const loi = sheet.cot.filter(c => c.bat_buoc && !cot.includes(c)).map(c => ({ dong: vt + 1, cot: c.ten, noi_dung: 'Thiếu cột bắt buộc' }));
-  const dong = []; let soDong = 0;
+  const dong = [], viTri = []; let soDong = 0;
   bang.slice(vt + 1).forEach((r, i) => {
     if (!r.some(x => String(x ?? '').trim() !== '')) return;
     soDong++; const d = {}, truoc = loi.length, bao = (c, t) => loi.push({ dong: vt + i + 2, cot: c.ten, noi_dung: t });
@@ -29,12 +29,12 @@ export function kiemTra(bang, sheet) {
       if (!c) return; const v = r[j] ?? '';
       if (String(v).trim() === '') { if (c.bat_buoc) bao(c, 'Bắt buộc nhập'); return; }
       if (c.kieu.startsWith('Ngày')) { const n = docNgay(v); n ? d[c.ma] = n : bao(c, `"${v}" không phải ngày dd/mm/yyyy`); }
-      else if (c.kieu.startsWith('Số')) { const s = docSo(v); s.loi ? bao(c, s.loi) : c.kieu === 'Số nguyên' && !Number.isInteger(s.so) ? bao(c, 'Phải là số nguyên') : d[c.ma] = s.so; }
+      else if (c.kieu.startsWith('Số')) { const s = c.nghin && /^\d{1,3}\.\d{3}$/.test(String(v).trim()) && typeof v !== 'number' ? { so: +String(v).trim().replace('.', '') } : docSo(v); s.loi ? bao(c, s.loi) : c.kieu === 'Số nguyên' && !Number.isInteger(s.so) ? bao(c, 'Phải là số nguyên') : d[c.ma] = s.so; }
       else { const s = String(v).trim(); c.danh_muc && !(s in c.danh_muc) ? bao(c, `"${s}" không có trong danh sách: ${Object.keys(c.danh_muc).join(', ')}`) : d[c.ma] = s; }
     });
-    if (loi.length === truoc) dong.push(d);
+    if (loi.length === truoc) { dong.push(d); viTri.push(vt + i + 2); }
   });
-  return { dong, loi, soDong };
+  return { dong, loi, soDong, viTri, dongDau: vt + 1, cotLa: bang[vt].filter((x, j) => !cot[j] && String(x ?? '').trim() !== '').map(String) };
 }
 /** Chỉ thay các ngày có trong tệp mới: tải ngày 2 không làm mất ngày 1. */
 export function ghiTheoNgay(cu, moi, cotNgay) {

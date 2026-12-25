@@ -31,7 +31,7 @@ export async function docXlsx(buf) {
       const h = [];
       for (const c of (r[1] || '').matchAll(/<c\s([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
         const kieu = /\bt="(\w+)"/.exec(c[1])?.[1], v = /<v>([\s\S]*?)<\/v>/.exec(c[2] || '')?.[1];
-        h[soCot(/\br="([A-Z]+)/.exec(c[1])[1])] = kieu === 's' ? ss[+v] : kieu === 'inlineStr' ? chu(c[2]) : v === undefined ? '' : kieu === 'str' || kieu === 'e' ? giai(v) : +v;
+        h[soCot(/\br="([A-Z]+)/.exec(c[1])[1])] = kieu === 's' ? ss[+v] : kieu === 'inlineStr' ? chu(c[2] || '') : v === undefined ? '' : kieu === 'str' || kieu === 'e' ? giai(v) : +v;
       }
       bang.push(Array.from(h, x => x ?? ''));
     }

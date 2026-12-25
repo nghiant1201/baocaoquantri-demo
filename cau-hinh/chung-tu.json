@@ -1,0 +1,442 @@
+{
+ "dung_sai": 1000,
+ "chan_am_tien": true,
+ "han_no": 30,
+ "toi_da_phieu": 300,
+ "toi_da_tep": 2000000,
+ "thue_suat": [
+  0,
+  5,
+  8,
+  10
+ ],
+ "tk": {
+  "phai_thu": "131",
+  "doanh_thu": "511",
+  "thue_ra": "3331",
+  "phai_tra": "331",
+  "thue_vao": "1331",
+  "vay": "341",
+  "lai": "635"
+ },
+ "mst_don_vi": {
+  "XNTL": "9900000001",
+  "NHOM_SAT": "9900000002",
+  "DA_BD": "9900000003",
+  "TOYOTA_BD": "9900000004"
+ },
+ "khach_hang": [
+  {
+   "ma": "KH01",
+   "ten": "Khách hàng A",
+   "mst": "9910000001",
+   "han_no": 60
+  },
+  {
+   "ma": "KH02",
+   "ten": "Khách hàng B",
+   "mst": "9910000002",
+   "han_no": 60
+  },
+  {
+   "ma": "KH03",
+   "ten": "Khách hàng C",
+   "mst": "9910000003",
+   "han_no": 60
+  },
+  {
+   "ma": "KH04",
+   "ten": "Khách hàng D",
+   "mst": "9910000004",
+   "han_no": 60
+  }
+ ],
+ "ncc_them": {
+  "NCC-01": {
+   "mst": "9920000001",
+   "han_no": 30
+  },
+  "NCC-02": {
+   "mst": "9920000002",
+   "han_no": 30
+  }
+ },
+ "loai": {
+  "BH": {
+   "ten": "Phiếu bán hàng",
+   "thu_tu": 0
+  },
+  "HM": {
+   "ten": "Hóa đơn mua hàng",
+   "thu_tu": 1
+  },
+  "PT": {
+   "ten": "Phiếu thu",
+   "thu_tu": 2
+  },
+  "PC": {
+   "ten": "Phiếu chi",
+   "thu_tu": 3
+  }
+ },
+ "nghiep_vu": {
+  "THU_KHACH": {
+   "phieu": "PT",
+   "ten": "Thu tiền khách hàng"
+  },
+  "NHAN_VAY": {
+   "phieu": "PT",
+   "ten": "Nhận tiền vay"
+  },
+  "THU_KHAC": {
+   "phieu": "PT",
+   "ten": "Thu khác"
+  },
+  "TRA_NCC": {
+   "phieu": "PC",
+   "ten": "Trả nhà cung cấp"
+  },
+  "TRA_VAY": {
+   "phieu": "PC",
+   "ten": "Trả nợ vay"
+  },
+  "CHUYEN": {
+   "phieu": "PC",
+   "ten": "Chuyển tiền nội bộ"
+  },
+  "CHI_KHAC": {
+   "phieu": "PC",
+   "ten": "Chi khác"
+  }
+ },
+ "tk_khac": {
+  "PT": {
+   "138": "Thu nợ khác",
+   "141": "Hoàn tạm ứng",
+   "515": "Lãi tiền gửi",
+   "711": "Thu nhập khác"
+  },
+  "PC": {
+   "141": "Tạm ứng",
+   "333": "Nộp thuế",
+   "334": "Trả lương",
+   "338": "Bảo hiểm, nợ khác",
+   "627": "Chi phí nhà máy",
+   "641": "Chi phí bán hàng",
+   "642": "Chi phí quản lý",
+   "811": "Chi phí khác"
+  }
+ },
+ "tep": {
+  "tieu_de": "PHIẾU BÁN HÀNG, MUA HÀNG, THU, CHI",
+  "toi_da_dong": 2000,
+  "huong_dan": [
+   "Mỗi dòng hàng một dòng. Các dòng cùng số hóa đơn được gộp thành một phiếu.",
+   "Tiền tính bằng đồng. Cột tiêu đề đậm màu là bắt buộc, cột nhạt màu có thể để trống. Không đổi tên cột, tên sheet.",
+   "Sheet không dùng thì để trống. Mã khách, nhà cung cấp, vật tư, đơn mua phải có trong danh mục."
+  ],
+  "bang": {
+   "BAN": {
+    "ten": "Bán hàng",
+    "mo_ta": "Nợ 131 / Có 511, 3331. Đơn giá chưa thuế.",
+    "khoa": [],
+    "cot": [
+     {
+      "ma": "so_hd",
+      "ten": "Số hóa đơn",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ngay",
+      "ten": "Ngày hóa đơn",
+      "bat_buoc": true,
+      "kieu": "Ngày"
+     },
+     {
+      "ma": "ma_kh",
+      "ten": "Mã khách",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "bo_phan",
+      "ten": "Nhà máy",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ten_hang",
+      "ten": "Tên hàng",
+      "bat_buoc": true,
+      "kieu": "Chữ",
+      "rong": 30
+     },
+     {
+      "ma": "dvt",
+      "ten": "Đơn vị tính",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "so_luong",
+      "ten": "Số lượng",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "duong": true
+     },
+     {
+      "ma": "don_gia",
+      "ten": "Đơn giá chưa thuế (đồng)",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "duong": true
+     },
+     {
+      "ma": "thue_suat",
+      "ten": "Thuế suất (%)",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "khong_am": true
+     },
+     {
+      "ma": "han_tt",
+      "ten": "Hạn thanh toán",
+      "kieu": "Ngày",
+      "sau_cot": "ngay"
+     }
+    ]
+   },
+   "MUA": {
+    "ten": "Mua hàng",
+    "mo_ta": "Lập phiếu nhập kho và ghi luôn hóa đơn: Nợ 152, 1331 / Có 331.",
+    "khoa": [],
+    "cot": [
+     {
+      "ma": "so_hd",
+      "ten": "Số hóa đơn",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ngay_hd",
+      "ten": "Ngày hóa đơn",
+      "bat_buoc": true,
+      "kieu": "Ngày"
+     },
+     {
+      "ma": "ngay",
+      "ten": "Ngày nhập kho",
+      "bat_buoc": true,
+      "kieu": "Ngày",
+      "sau_cot": "ngay_hd"
+     },
+     {
+      "ma": "ma_ncc",
+      "ten": "Mã nhà cung cấp",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "don_mua",
+      "ten": "Đơn mua hàng",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "bo_phan",
+      "ten": "Nhà máy",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "ma_vt",
+      "ten": "Mã vật tư",
+      "bat_buoc": true,
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "lo",
+      "ten": "Số lô",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "so_luong",
+      "ten": "Số lượng",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "duong": true
+     },
+     {
+      "ma": "don_gia",
+      "ten": "Đơn giá chưa thuế (đồng)",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "duong": true
+     },
+     {
+      "ma": "thue_suat",
+      "ten": "Thuế suất (%)",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "khong_am": true
+     },
+     {
+      "ma": "han_tt",
+      "ten": "Hạn thanh toán",
+      "kieu": "Ngày",
+      "sau_cot": "ngay_hd"
+     }
+    ]
+   },
+   "THU": {
+    "ten": "Phiếu thu",
+    "mo_ta": "Mỗi lần thu một dòng. Không ghi số hóa đơn thì tự trừ hóa đơn đến hạn trước.",
+    "khoa": [],
+    "cot": [
+     {
+      "ma": "ngay",
+      "ten": "Ngày thu",
+      "bat_buoc": true,
+      "kieu": "Ngày"
+     },
+     {
+      "ma": "nghiep_vu",
+      "ten": "Loại thu",
+      "bat_buoc": true,
+      "kieu": "Chữ",
+      "danh_muc": {
+       "Thu tiền khách hàng": "",
+       "Nhận tiền vay": "",
+       "Thu khác": ""
+      },
+      "rong": 26
+     },
+     {
+      "ma": "noi_giu",
+      "ten": "Quỹ hoặc tài khoản ngân hàng",
+      "bat_buoc": true,
+      "kieu": "Chữ",
+      "rong": 34
+     },
+     {
+      "ma": "so_tien",
+      "ten": "Số tiền (đồng)",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "duong": true
+     },
+     {
+      "ma": "ma_kh",
+      "ten": "Mã khách",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "so_hd",
+      "ten": "Số hóa đơn",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "khe_uoc",
+      "ten": "Số khế ước",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "tk_du",
+      "ten": "TK đối ứng (thu khác)",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "noi_dung",
+      "ten": "Nội dung",
+      "kieu": "Chữ",
+      "rong": 34
+     }
+    ]
+   },
+   "CHI": {
+    "ten": "Phiếu chi",
+    "mo_ta": "Mỗi lần chi một dòng. Trả nợ vay thì Số tiền là tổng gốc và lãi, ghi phần lãi ở cột riêng.",
+    "khoa": [],
+    "cot": [
+     {
+      "ma": "ngay",
+      "ten": "Ngày chi",
+      "bat_buoc": true,
+      "kieu": "Ngày"
+     },
+     {
+      "ma": "nghiep_vu",
+      "ten": "Loại chi",
+      "bat_buoc": true,
+      "kieu": "Chữ",
+      "danh_muc": {
+       "Trả nhà cung cấp": "",
+       "Trả nợ vay": "",
+       "Chuyển tiền nội bộ": "",
+       "Chi khác": ""
+      },
+      "rong": 30
+     },
+     {
+      "ma": "noi_giu",
+      "ten": "Quỹ hoặc tài khoản ngân hàng",
+      "bat_buoc": true,
+      "kieu": "Chữ",
+      "rong": 34
+     },
+     {
+      "ma": "so_tien",
+      "ten": "Số tiền (đồng)",
+      "bat_buoc": true,
+      "kieu": "Số",
+      "nghin": true,
+      "duong": true
+     },
+     {
+      "ma": "ma_ncc",
+      "ten": "Mã nhà cung cấp",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "so_hd",
+      "ten": "Số hóa đơn",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "khe_uoc",
+      "ten": "Số khế ước",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "lai",
+      "ten": "Trong đó lãi vay (đồng)",
+      "kieu": "Số",
+      "nghin": true,
+      "khong_am": true
+     },
+     {
+      "ma": "noi_den",
+      "ten": "Quỹ, tài khoản nhận",
+      "kieu": "Chữ",
+      "rong": 34
+     },
+     {
+      "ma": "tk_du",
+      "ten": "TK đối ứng (chi khác)",
+      "kieu": "Chữ"
+     },
+     {
+      "ma": "noi_dung",
+      "ten": "Nội dung",
+      "kieu": "Chữ",
+      "rong": 34
+     }
+    ]
+   }
+  }
+ }
+}

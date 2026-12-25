@@ -13,7 +13,7 @@ export function taoCayMau() {
 const NHAN = { 'Đá': ['Đá granite', 'Đá thạch anh', 'Đá gia công', 'Đá khác', 'Đá khối', 'Bột đá', 'Đá tấm mua ngoài', 'Hóa chất', 'Bao bì', 'Lưỡi cắt', 'Vật tư khác'], 'Ô tô': ['Bán xe', 'Dịch vụ sửa chữa', 'Phụ tùng', 'Bảo hiểm, khác', 'Xe nhập mua', 'Phụ tùng nhập', 'Phụ kiện', 'Dầu nhớt', 'Vật tư sơn', 'Vật tư phụ', 'Vật tư khác'] };
 export function taoKhoMau(dm) {
   const goc = taoCayMau(), cu = [...new Set(goc.filter(d => ['511', '621'].includes(d.tk)).map(d => d.khoan_muc))], kho = {};
-  for (const [ma, heSo, chiPhi, den] of [['GO_1', 1, 1, 9], ['GO_3', .3, .96, 9], ['DA_1', .7, .93, 9], ['OTO_1', 1.4, 1.02, 8]]) {
+  for (const [ma, heSo, chiPhi, den] of [['XNTL', 1, 1, 9], ['NHOM_SAT', .3, .96, 9], ['DA_BD', .7, .93, 9], ['TOYOTA_BD', 1.4, 1.02, 8]]) {
     const v = dm.don_vi[ma]; if (!v) continue; const doi = s => { const i = cu.indexOf(s); return i < 0 ? s : NHAN[v.nganh]?.[i] ?? s; };
     kho[ma] = { ma, ten: v.ten, nganh: v.nganh, tep: 'Số minh họa', la: goc.map(d => { const k = heSo * (d.tk === '511' ? 1 : chiPhi); return { ...d, don_vi: v.ten, khoan_muc: doi(d.khoan_muc), tk_con: v.nganh === 'Gỗ' ? d.tk_con : '', nhom: doi(d.nhom), kh: Math.round(d.kh * heSo), th: d.th.map((x, i) => x === null || i >= den ? null : Math.round(x * k)) }; }) };
   }

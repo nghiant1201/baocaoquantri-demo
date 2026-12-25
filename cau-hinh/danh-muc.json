@@ -1,56 +1,56 @@
 {
  "tong_don_vi": 13,
  "don_vi": {
-  "GO_1": {
-   "ten": "Xí nghiệp Gỗ 1",
+  "XNTL": {
+   "ten": "XN Thắng Lợi",
    "nganh": "Gỗ"
   },
-  "DA_2": {
-   "ten": "Nhà máy Đá 2",
+  "XN380": {
+   "ten": "Xí nghiệp 380",
    "nganh": "Đá"
   },
-  "VN_1": {
-   "ten": "Nhà máy Viên nén 1",
+  "PTK": {
+   "ten": "Phúc Tân Kiều",
    "nganh": "Viên nén"
   },
-  "GO_2": {
-   "ten": "Xí nghiệp Gỗ 2",
+  "GO_PTBD": {
+   "ten": "Gỗ Phú Tài Bình Định",
    "nganh": "Gỗ"
   },
-  "GO_3": {
-   "ten": "Xí nghiệp Gỗ 3",
+  "NHOM_SAT": {
+   "ten": "Nhôm Sắt",
    "nganh": "Gỗ"
   },
-  "DA_1": {
-   "ten": "Nhà máy Đá 1",
+  "DA_BD": {
+   "ten": "Nhà máy Đá Bình Định",
    "nganh": "Đá"
   },
-  "DA_3": {
-   "ten": "Nhà máy Đá 3",
+  "TUAN_DAT": {
+   "ten": "Khoáng sản Tuấn Đạt",
    "nganh": "Đá"
   },
-  "DA_4": {
-   "ten": "Nhà máy Đá 4",
+  "NHON_HOA": {
+   "ten": "XN VLXD Nhơn Hòa",
    "nganh": "Đá"
   },
-  "DA_5": {
-   "ten": "Nhà máy Đá 5",
+  "TA_BD": {
+   "ten": "Đá Thạch Anh Bình Định",
    "nganh": "Đá"
   },
-  "DA_6": {
-   "ten": "Nhà máy Đá 6",
+  "TA_DN": {
+   "ten": "Thạch Anh Đồng Nai",
    "nganh": "Đá"
   },
-  "OTO_1": {
-   "ten": "Đại lý Ô tô 1",
+  "TOYOTA_BD": {
+   "ten": "Toyota Bình Định",
    "nganh": "Ô tô"
   },
-  "OTO_2": {
-   "ten": "Đại lý Ô tô 2",
+  "TOYOTA_DN": {
+   "ten": "Toyota Đà Nẵng",
    "nganh": "Ô tô"
   },
-  "BDS_1": {
-   "ten": "Bất động sản 1",
+  "BDS_BD": {
+   "ten": "Bất động sản Bình Định",
    "nganh": "Bất động sản"
   }
  },

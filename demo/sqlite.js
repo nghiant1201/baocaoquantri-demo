@@ -1,4 +1,4 @@
-const NHO = 'bcqt-demo-2', coNho = () => { try { return typeof document === 'undefined' ? null : localStorage; } catch { return null; } };
+const NHO = 'bcqt-demo-3', coNho = () => { try { return typeof document === 'undefined' ? null : localStorage; } catch { return null; } };
 const tach = s => { const r = []; let n = 0, d = ''; for (const c of s) { if (c === '(') n++; if (c === ')') n--; if (c === ',' && !n) { r.push(d.trim()); d = ''; } else d += c; } r.push(d.trim()); return r; }, hong = s => { throw new Error('Chưa hỗ trợ câu lệnh: ' + s); };
 const ss = (a, b) => a === b ? 0 : a === null ? -1 : b === null ? 1 : a < b ? -1 : 1;
 export class DatabaseSync {

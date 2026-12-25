@@ -29,9 +29,9 @@ export function tinhTrangNop(v, cauHinh, thang) {
   const loi = [thu[i] === null && `tháng ${thang} thiếu doanh thu`, chi[i] === null && `tháng ${thang} thiếu chi phí`, thieu.length && `thiếu số tháng ${thieu.join(', ')}`].filter(Boolean).join('; ');
   return loi ? { ma: 'thieu', du: false, chu: loi[0].toUpperCase() + loi.slice(1) } : { ma: 'du', du: true, chu: 'Đã nộp' };
 }
-export function soSanh(kho, dm, cauHinh, { nganh = '', donVi = '', thang }) {
+export function soSanh(kho, dm, cauHinh, { nganh = '', donVi = '', thang, phan = null }) {
   const dv = dsDonVi(kho, dm, { nganh, donVi }), la = x => x.flatMap(v => v.la ?? []);
-  const dong = (ma, ten, x, soLieu = la(x)) => { const { tim: T } = dungCay(soLieu, cauHinh, { thang }), g = k => ({ kh: T[k].kh, luyKe: T[k].luyKe }); return { ma, ten, coSo: soLieu.length > 0, nop: x.filter(v => tinhTrangNop(v, cauHinh, thang).du).length, tongDV: x.length, thu: g(cauHinh.thu_nhap), chi: g(cauHinh.chi_phi), ln: g('LN'), dt: g(cauHinh.doanh_thu) }; };
+  const dong = (ma, ten, x, rieng) => { const soLieu = rieng ?? la(x), { tim: T } = dungCay(soLieu, cauHinh, { thang }), tung = phan ? (rieng ? [[T, x[0]]] : x.filter(v => v.la).map(v => [dungCay(v.la, cauHinh, { thang }).tim, v])) : [], g = k => ({ kh: T[k].kh, luyKe: T[k].luyKe, khCung: phan ? tung.reduce((a, [t, v]) => t[k].kh === null ? a : (a ?? 0) + t[k].kh * phan(v), null) : null }); return { ma, ten, coSo: soLieu.length > 0, nop: x.filter(v => tinhTrangNop(v, cauHinh, thang).du).length, tongDV: x.length, thu: g(cauHinh.thu_nhap), chi: g(cauHinh.chi_phi), ln: g('LN'), dt: g(cauHinh.doanh_thu) }; };
   let tang, ds;
   if (donVi) { const l = la(dv); tang = 'nha_may'; ds = [...new Set(l.map(d => d.bo_phan))].map(b => dong(b, b || '(chưa ghi bộ phận)', dv, l.filter(d => d.bo_phan === b))); }
   else if (nganh) { tang = 'don_vi'; ds = dv.map(v => dong(v.ma, v.ten, [v])); }
@@ -39,3 +39,4 @@ export function soSanh(kho, dm, cauHinh, { nganh = '', donVi = '', thang }) {
   return { tang, ds, tong: dong('', 'Tổng cộng', dv) };
 }
 export const giaiTrinhNhieu = (dv, cauHinh, thang) => dv.filter(v => v.la).flatMap(v => diemGiaiTrinh(dungCay(v.la, cauHinh, { thang }), cauHinh).map(x => ({ ...x, don_vi: v.ten, ma_dv: v.ma }))).sort((a, b) => a.anhHuong - b.anhHuong);
+export const chiaGiaiTrinh = (g, cauHinh) => { const vuot = g.filter(x => x.muc === 'vuot'), lon = x => -x.anhHuong >= cauHinh.nguong_tien; return { lon: vuot.filter(lon), nho: vuot.filter(x => !lon(x)), thap: g.filter(x => x.muc === 'thap').sort((a, b) => b.anhHuong - a.anhHuong) }; };

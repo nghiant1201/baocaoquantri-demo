@@ -19,7 +19,7 @@ export function apNgay(kho, dl, ngay, ch, vatTu) {
     for (let t = thangCua(ch.mo_tu); t <= m; t++) {
       for (const d of la) d.th[t - 1] = null;
       if (kyChot(t)) { for (const { gia_tri, don_vi, ...x } of kyChot(t).la) cong(d => ['tk', 'tk_con', 'nhanh', 'khoan_muc', 'nhom', 'bo_phan'].every(f => d[f] === x[f]), x, t - 1, gia_tri); continue; }
-      const k = t - 1, dau = `${nam}-${hai(t)}-01`, den = t === m ? ngay : ngayCuoiThang(nam, t), trong = d => d.ngay >= dau && d.ngay <= den, sT = so.filter(trong), xT = dong.filter(trong), lam = lichThang(nam, t, ch).filter(d => d.lam), coSo = new Set(sT.map(d => d.ngay)), soNgay = lam.filter(d => coSo.has(d.ngay)).length;
+      const k = t - 1, dau = `${nam}-${hai(t)}-01`, den = t === m ? ngay : ngayCuoiThang(nam, t), trong = d => d.ngay >= dau && d.ngay <= den, sT = so.filter(trong), xT = dong.filter(trong), lam = lichThang(nam, t, ch).filter(d => d.lam), coSo = new Set(sT.filter(d => !d.chi_phieu).map(d => d.ngay)), soNgay = lam.filter(d => coSo.has(d.ngay)).length;
       const lay = (ma, bp) => sT.filter(d => d.chi_tieu === ma && d.bo_phan === bp).reduce((a, d) => a + d.gia_tri, 0), khThang = d => d.kh * ch.trong_so_thang[k] / ch.trong_so_thang.reduce((a, b) => a + b, 0);
       if (sT.length) for (const bp of new Set(sT.map(d => d.bo_phan))) {
         const TEN = 'Theo ngày, chưa chia nhóm hàng'; cong(d => d.tk === '511' && d.bo_phan === bp && d.khoan_muc === TEN, { tk: '511', khoan_muc: TEN, nhom: TEN, bo_phan: bp }, k, lay('doanh_thu', bp));
@@ -36,12 +36,23 @@ export function apNgay(kho, dl, ngay, ch, vatTu) {
   }
   return ra;
 }
+export function phanCoSo(v, cauHinh, ch, { thang, ngay = '' }) {
+  const { tim } = dungCay(v.la, cauHinh, { thang }), thu = tim[cauHinh.thu_nhap].tungThang, chi = tim[cauHinh.chi_phi].tungThang, co = i => thu[i] !== null || chi[i] !== null, w = ch.trong_so_thang, tong = w.reduce((a, b) => a + b, 0), ds = [...Array(thang)].map((_, i) => i), cuoi = thang - 1;
+  const caThang = co(cuoi) ? w[cuoi] / tong : 0, den = !co(cuoi) ? 0 : ngay && !v.chot ? phanKeHoach(ngay, ch).thangDen : caThang;
+  return { nam: ds.slice(0, cuoi).filter(co).reduce((a, i) => a + w[i] / tong, 0) + den, thang: den, caThang, thieu: ds.filter(i => !co(i)).map(i => i + 1) };
+}
+export function keHoachCungKy(dv, cauHinh, ch, { thang, ngay = '', boPhan = '' }) {
+  const co = dv.filter(v => v.la).map(v => ({ v, p: phanCoSo(v, cauHinh, ch, { thang, ngay }), tim: dungCay(v.la, cauHinh, { thang, boPhan }).tim }));
+  return { cua: ma => co.reduce((a, x) => x.tim[ma].kh === null ? a : (a ?? 0) + x.tim[ma].kh * x.p.nam, null), chuaGom: co.filter(x => x.p.thieu.length).map(x => ({ ma: x.v.ma, ten: x.v.ten, thang: x.p.thieu })) };
+}
+export const thieuTonDoDang = (dv, cauHinh, thang) => dv.filter(v => v.la).filter(v => { const { tim } = dungCay(v.la, cauHinh, { thang }); return tim[cauHinh.chi_phi].tungThang.slice(0, thang).some((x, i) => x !== null && (tim[cauHinh.chenh_lech_ton]?.tungThang[i] ?? null) === null); }).map(v => v.ten);
 export function ketQuaThang(khoNgay, dm, cauHinh, ch, { nganh = '', donVi = '', boPhan = '', ngay }) {
-  const p = phanKeHoach(ngay, ch), m = thangCua(ngay), o = Object.fromEntries(['THU', 'CHI', 'LN', 'DT'].map(k => [k, { th: null, khDen: null, khThang: null, duBao: null }])), cong = (x, k, v) => { if (v !== null) x[k] = (x[k] ?? 0) + v; };
+  const p = phanKeHoach(ngay, ch), m = thangCua(ngay), chua = [], o = Object.fromEntries(['THU', 'CHI', 'LN', 'DT'].map(k => [k, { th: null, khDen: null, khThang: null, duBao: null }])), cong = (x, k, v) => { if (v !== null) x[k] = (x[k] ?? 0) + v; };
   for (const v of dsDonVi(khoNgay, dm, { nganh, donVi })) if (v.la) {
+    const co = phanCoSo(v, cauHinh, ch, { thang: m, ngay }); if (!co.caThang) { chua.push(v.ten); continue; }
     const { tim } = dungCay(v.la, cauHinh, { thang: m, boPhan });
-    for (const [k, n] of [['THU', tim[cauHinh.thu_nhap]], ['CHI', tim[cauHinh.chi_phi]], ['DT', tim[cauHinh.doanh_thu]]]) { const x = o[k]; cong(x, 'th', n.thang); cong(x, 'khThang', n.kh === null ? null : n.kh * p.thang); cong(x, 'khDen', n.kh === null ? null : n.kh * (v.chot ? p.thang : p.thangDen)); cong(x, 'duBao', n.thang === null ? null : v.tam ? (v.tam.soNgay ? n.thang / v.tam.soNgay * v.tam.tongNgay : null) : n.thang); }
+    for (const [k, n] of [['THU', tim[cauHinh.thu_nhap]], ['CHI', tim[cauHinh.chi_phi]], ['DT', tim[cauHinh.doanh_thu]]]) { const x = o[k]; cong(x, 'th', n.thang); cong(x, 'khThang', n.kh === null ? null : n.kh * co.caThang); cong(x, 'khDen', n.kh === null ? null : n.kh * co.thang); cong(x, 'duBao', n.thang === null ? null : v.tam ? (v.tam.soNgay ? n.thang / v.tam.soNgay * v.tam.tongNgay : null) : n.thang); }
   }
   for (const k of ['th', 'khDen', 'khThang', 'duBao']) o.LN[k] = o.THU[k] === null && o.CHI[k] === null ? null : (o.THU[k] ?? 0) - (o.CHI[k] ?? 0);
-  return { ...o, ...{ phan: p } };
+  return { ...o, phan: p, chua };
 }

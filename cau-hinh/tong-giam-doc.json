@@ -1,0 +1,46 @@
+{
+ "dat": {
+  "tot": 0.95,
+  "theo_doi": 0.8
+ },
+ "qua_han": {
+  "theo_doi": 0.15,
+  "xu_ly": 0.3
+ },
+ "tien_toi_thieu": 0,
+ "so_viec": 5,
+ "moi_loai_truoc": 1,
+ "ghi_chu_viec": "nguong: số tiền từ mức này mới thành việc cần quyết. Xếp theo số lần vượt ngưỡng, mỗi loại lấy trước moi_loai_truoc việc để không bị một loại chiếm hết.",
+ "viec": {
+  "DONG_TIEN": {
+   "ten": "Thiếu tiền 30 ngày tới",
+   "nguong": 500000000,
+   "phu_trach": "Kế toán",
+   "cau": "Gia hạn vay, đẩy thu nợ hay điều tiền từ đơn vị khác?"
+  },
+  "QUA_HAN": {
+   "ten": "Phải thu quá hạn",
+   "nguong": 1000000000,
+   "phu_trach": "KH Kinh doanh, Kế toán",
+   "cau": "Dừng giao hàng cho khách nợ quá hạn hay cho thêm hạn?"
+  },
+  "CHI_PHI": {
+   "ten": "Chi phí vượt kế hoạch",
+   "nguong": 1000000000,
+   "phu_trach": "",
+   "cau": "Duyệt mức mới hay yêu cầu đưa về kế hoạch?"
+  },
+  "TON_CHAM": {
+   "ten": "Hàng tồn chậm trên 90 ngày",
+   "nguong": 2000000000,
+   "phu_trach": "KH Kinh doanh",
+   "cau": "Giảm giá bán ra hay dừng sản xuất thêm?"
+  },
+  "DOANH_THU": {
+   "ten": "Doanh thu thấp hơn kế hoạch",
+   "nguong": 3000000000,
+   "phu_trach": "KH Kinh doanh",
+   "cau": "Giữ kế hoạch và bổ sung đơn hàng hay điều chỉnh kế hoạch?"
+  }
+ }
+}

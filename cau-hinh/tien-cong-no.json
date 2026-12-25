@@ -1,0 +1,346 @@
+{
+ "cu_sau_ngay": 7,
+ "toi_da_dong": 2000,
+ "tuoi_no": [
+  30,
+  60,
+  90
+ ],
+ "bang": {
+  "TIEN": {
+   "ten": "Tiền",
+   "mo_ta": "Mỗi quỹ, mỗi tài khoản ngân hàng một dòng. Ngoại tệ thì ghi số nguyên tệ và tỷ giá.",
+   "khoa": [
+    "tk",
+    "noi_giu",
+    "loai_tien"
+   ],
+   "cot": [
+    {
+     "ma": "tk",
+     "ten": "TK",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "danh_muc": {
+      "111": "Tiền mặt",
+      "112": "Tiền gửi ngân hàng",
+      "113": "Tiền đang chuyển"
+     },
+     "sap": "G/L Account"
+    },
+    {
+     "ma": "noi_giu",
+     "ten": "Quỹ hoặc ngân hàng, số tài khoản",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "rong": 34,
+     "sap": "House Bank Account"
+    },
+    {
+     "ma": "loai_tien",
+     "ten": "Loại tiền",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "danh_muc": {
+      "VND": "",
+      "USD": "",
+      "EUR": ""
+     },
+     "sap": "Currency"
+    },
+    {
+     "ma": "so_du",
+     "ten": "Số dư nguyên tệ",
+     "bat_buoc": true,
+     "kieu": "Số",
+     "nghin": true,
+     "khong_am": true,
+     "sap": "Balance in Transaction Currency"
+    },
+    {
+     "ma": "ty_gia",
+     "ten": "Tỷ giá (đồng)",
+     "kieu": "Số",
+     "nghin": true,
+     "duong": true,
+     "sap": "Exchange Rate"
+    }
+   ]
+  },
+  "VAY": {
+   "ten": "Nợ vay",
+   "cu_sau_ngay": 31,
+   "mo_ta": "Mỗi khế ước một dòng. Ghi lần phải trả gần nhất, gồm gốc và lãi.",
+   "khoa": [
+    "ngan_hang",
+    "khe_uoc"
+   ],
+   "cot": [
+    {
+     "ma": "ngan_hang",
+     "ten": "Ngân hàng",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "rong": 22,
+     "sap": "Business Partner"
+    },
+    {
+     "ma": "khe_uoc",
+     "ten": "Số khế ước",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "sap": "Contract"
+    },
+    {
+     "ma": "loai",
+     "ten": "Loại vay",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "danh_muc": {
+      "Ngắn hạn": "",
+      "Dài hạn": ""
+     },
+     "sap": "Product Type"
+    },
+    {
+     "ma": "du_no",
+     "ten": "Dư nợ (đồng)",
+     "bat_buoc": true,
+     "kieu": "Số",
+     "nghin": true,
+     "duong": true,
+     "sap": "Balance in Company Code Currency"
+    },
+    {
+     "ma": "ngay_tra",
+     "ten": "Ngày phải trả gần nhất",
+     "bat_buoc": true,
+     "kieu": "Ngày",
+     "sap": "Payment Date"
+    },
+    {
+     "ma": "goc_tra",
+     "ten": "Gốc phải trả lần này (đồng)",
+     "bat_buoc": true,
+     "kieu": "Số",
+     "nghin": true,
+     "khong_am": true,
+     "sap": "Principal Repayment"
+    },
+    {
+     "ma": "lai_tra",
+     "ten": "Lãi phải trả lần này (đồng)",
+     "bat_buoc": true,
+     "kieu": "Số",
+     "nghin": true,
+     "khong_am": true,
+     "sap": "Interest"
+    }
+   ]
+  },
+  "HAN_MUC": {
+   "ten": "Hạn mức vay",
+   "cu_sau_ngay": 31,
+   "mo_ta": "Hạn mức vay ngắn hạn ngân hàng đã cấp, mỗi ngân hàng một dòng.",
+   "khoa": [
+    "ngan_hang"
+   ],
+   "cot": [
+    {
+     "ma": "ngan_hang",
+     "ten": "Ngân hàng",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "rong": 22,
+     "sap": "Business Partner"
+    },
+    {
+     "ma": "han_muc",
+     "ten": "Hạn mức ngắn hạn (đồng)",
+     "bat_buoc": true,
+     "kieu": "Số",
+     "nghin": true,
+     "duong": true,
+     "sap": "Credit Line"
+    },
+    {
+     "ma": "het_han",
+     "ten": "Ngày hết hạn hạn mức",
+     "kieu": "Ngày",
+     "sap": "Term End"
+    }
+   ]
+  },
+  "PHAI_THU": {
+   "ten": "Phải thu",
+   "mo_ta": "Mỗi hóa đơn còn nợ một dòng, ghi số còn phải thu. Tiền khách ứng trước không trừ vào đây.",
+   "khoa": [
+    "ma_kh",
+    "so_hd"
+   ],
+   "cot": [
+    {
+     "ma": "ma_kh",
+     "ten": "Mã khách",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "sap": "Customer"
+    },
+    {
+     "ma": "ten_kh",
+     "ten": "Tên khách",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "rong": 28,
+     "sap": "Customer Name"
+    },
+    {
+     "ma": "so_hd",
+     "ten": "Số hóa đơn",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "sap": "Reference"
+    },
+    {
+     "ma": "ngay_hd",
+     "ten": "Ngày hóa đơn",
+     "bat_buoc": true,
+     "kieu": "Ngày",
+     "so_ngay": "qua",
+     "sap": "Document Date"
+    },
+    {
+     "ma": "han_tt",
+     "ten": "Hạn thanh toán",
+     "bat_buoc": true,
+     "kieu": "Ngày",
+     "sau_cot": "ngay_hd",
+     "sap": "Net Due Date"
+    },
+    {
+     "ma": "so_tien",
+     "ten": "Còn phải thu (đồng)",
+     "bat_buoc": true,
+     "kieu": "Số",
+     "nghin": true,
+     "duong": true,
+     "sap": "Amount in Company Code Currency"
+    },
+    {
+     "ma": "ngay_du_kien",
+     "ten": "Ngày dự kiến thu",
+     "kieu": "Ngày",
+     "so_ngay": "toi",
+     "sap": ""
+    }
+   ]
+  },
+  "PHAI_TRA": {
+   "ten": "Phải trả",
+   "mo_ta": "Mỗi hóa đơn còn nợ nhà cung cấp một dòng, ghi số còn phải trả. Tiền đã ứng trước không trừ vào đây.",
+   "khoa": [
+    "ma_ncc",
+    "so_hd"
+   ],
+   "cot": [
+    {
+     "ma": "ma_ncc",
+     "ten": "Mã nhà cung cấp",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "sap": "Supplier"
+    },
+    {
+     "ma": "ten_ncc",
+     "ten": "Tên nhà cung cấp",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "rong": 28,
+     "sap": "Supplier Name"
+    },
+    {
+     "ma": "so_hd",
+     "ten": "Số hóa đơn",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "sap": "Reference"
+    },
+    {
+     "ma": "ngay_hd",
+     "ten": "Ngày hóa đơn",
+     "bat_buoc": true,
+     "kieu": "Ngày",
+     "so_ngay": "qua",
+     "sap": "Document Date"
+    },
+    {
+     "ma": "han_tt",
+     "ten": "Hạn thanh toán",
+     "bat_buoc": true,
+     "kieu": "Ngày",
+     "sau_cot": "ngay_hd",
+     "sap": "Net Due Date"
+    },
+    {
+     "ma": "so_tien",
+     "ten": "Còn phải trả (đồng)",
+     "bat_buoc": true,
+     "kieu": "Số",
+     "nghin": true,
+     "duong": true,
+     "sap": "Amount in Company Code Currency"
+    },
+    {
+     "ma": "ngay_du_kien",
+     "ten": "Ngày dự kiến trả",
+     "kieu": "Ngày",
+     "so_ngay": "toi",
+     "sap": ""
+    }
+   ]
+  },
+  "KHAC": {
+   "ten": "Thu chi khác",
+   "mo_ta": "Khoản dự kiến thu, chi trong 30 ngày tới chưa có hóa đơn: bán hàng thu ngay, lương, thuế, điện. Khoản đã có ở Phải thu, Phải trả, Nợ vay thì không ghi lại.",
+   "khoa": [],
+   "cot": [
+    {
+     "ma": "ngay",
+     "ten": "Ngày dự kiến",
+     "bat_buoc": true,
+     "kieu": "Ngày",
+     "so_ngay": "toi",
+     "sap": "Planning Date"
+    },
+    {
+     "ma": "loai",
+     "ten": "Thu hay chi",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "danh_muc": {
+      "Thu": "",
+      "Chi": ""
+     },
+     "sap": ""
+    },
+    {
+     "ma": "noi_dung",
+     "ten": "Nội dung",
+     "bat_buoc": true,
+     "kieu": "Chữ",
+     "rong": 34,
+     "sap": "Item Text"
+    },
+    {
+     "ma": "so_tien",
+     "ten": "Số tiền (đồng)",
+     "bat_buoc": true,
+     "kieu": "Số",
+     "nghin": true,
+     "duong": true,
+     "sap": "Amount"
+    }
+   ]
+  }
+ }
+}

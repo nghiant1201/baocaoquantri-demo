@@ -1,6 +1,13 @@
 {
  "nam": 2027,
  "nguong_lech": 0.05,
+ "nguong_tien": 100000000,
+ "chenh_lech_ton": "CL",
+ "trang_thai_giai_trinh": [
+  "Chưa giải trình",
+  "Đang xử lý",
+  "Đã xử lý"
+ ],
  "doanh_thu": "511",
  "chi_phi": "CHI",
  "thu_nhap": "THU",
