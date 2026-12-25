@@ -1,0 +1,47 @@
+import { tinhKho } from './kho-152.js'; import { nhomCua } from './danh-muc-vt.js'; import { apNgay, thangCua } from './theo-ngay.js'; import { congDoan, dinhMuc, dsHang, dsLenh, tienDo } from './san-xuat.js';
+const KM = ['vt', 'nc', 'sxc'], khong = () => ({ vt: 0, nc: 0, sxc: 0 }), cong = (a, b, k = 1) => { for (const m of KM) a[m] += b[m] * k; return a; }, nhan = (a, k) => cong(khong(), a, k), tongKM = a => a.vt + a.nc + a.sxc, tong = ds => ds.reduce((a, b) => a + b, 0);
+
+/** v: đơn vị trong kho số minh họa hoặc số đã nạp; ngay: tính lũy kế từ ngày bắt đầu nhập (ch.mo_tu) đến ngày này. */
+export function giaThanh({ dl, ct, dmKho, vatTu, v, ch, ngay }) {
+  const cds = congDoan(ct, v.ma), G = ct.sx?.gia_thanh; if (!G || !cds.length || ngay < ch.mo_tu) return null;
+  const N = nhomCua(vatTu), VT = new Map(vatTu.map(x => [x.ma, x])), hang = new Map(dsHang(ct, dl, v.ma).map(h => [h.ma, h])), phieu = dl.phieu.filter(p => p.don_vi === v.ma && !p.huy && p.ngay <= ngay), P = new Map(phieu.map(p => [p.id, p])), K = tinhKho({ tonDau: dl.ton_dau.filter(t => t.don_vi === v.ma), phieu, vatTu }).dong.filter(d => d.loai === 'XS' || d.loai === 'NL');
+  const sl = dl.ct.filter(c => c.loai === 'SL' && !c.huy && c.don_vi === v.ma && c.ngay <= ngay), tyLe = cds.map((c, i) => c.muc - (i ? cds[i - 1].muc : 0)), thangs = [], la = apNgay({ [v.ma]: v }, dl, ngay, ch, vatTu)[v.ma].la, coSo = phieu.length || sl.length || (dl.chot ?? []).some(c => c.don_vi === v.ma);
+  for (let t = thangCua(ch.mo_tu); t <= thangCua(ngay); t++) thangs.push({ t, chot: (dl.chot ?? []).some(c => c.don_vi === v.ma && c.thang === t) });
+  const lay = (loc, t) => coSo ? tong(la.filter(loc).map(d => d.th[t - 1] ?? 0)) : 0, laKH = d => G.khoan_muc_z3.includes(d.khoan_muc);
+  const kh627 = v.la.filter(d => d.tk === '627'), tyChung = tong(kh627.map(d => d.kh ?? 0)) ? tong(kh627.filter(d => !laKH(d)).map(d => d.kh ?? 0)) / tong(kh627.map(d => d.kh ?? 0)) : 1;
+  const nho = new Map(), dm = (ma, g) => { const k = `${ma}|${g}`; if (!nho.has(k)) { const d = dinhMuc(dl, v.ma, ma, g), r = cds.map(() => new Map()); for (const x of d?.dong ?? []) { const i = cds.findIndex(c => c.ten === x.cong_doan); if (i >= 0) r[i].set(N(x.ma_vt), (r[i].get(N(x.ma_vt)) ?? 0) + x.so_luong); } nho.set(k, d ? r : null); } return nho.get(k); };
+  const gia = m => VT.get(m)?.gia ?? 0, khRieng = (ma, i, g) => { const h = hang.get(ma), d = dm(ma, g); return { vt: d ? tong([...d[i]].map(([m, q]) => q * gia(m))) : 0, nc: (h?.nhan_cong ?? 0) * tyLe[i], sxc: (h?.chung ?? 0) * tyChung * tyLe[i] }; };
+  const lenh = new Map(tienDo(dl, ct, dmKho, v.ma, ngay).map(l => [l.so, { so: l.so, ma_hang: l.ma_hang, ten: l.hang?.ten ?? l.ma_hang, dvt: l.hang?.dvt ?? '', quy_doi: l.hang?.quy_doi ?? 0, bo_phan: l.bo_phan, so_luong: l.so_luong, don_hang: l.don_hang, cd: l.cd.map(c => ({ ten: c.ten, dat: c.dat, hong: c.hong, cho: c.cho, vt: new Map(), rieng: khong(), dauKy: khong(), slDauKy: 0, chenh: 0 })) }])), chua = [];
+  const o = (c, m) => { if (!c.vt.has(m)) c.vt.set(m, { nhom: m, ten: VT.get(m)?.ten ?? m, dvt: VT.get(m)?.dvt ?? '', sl: 0, gt: 0, phieu: [], phan_bo: [] }); return c.vt.get(m); };
+  const lam = []; for (const c of sl) for (const d of c.dong) { const l = lenh.get(d.lenh), i = cds.findIndex(x => x.ten === d.cong_doan); if (!l || i < 0) continue; const cd = l.cd[i]; if (c.dau_ky) { cong(cd.dauKy, khRieng(l.ma_hang, i, c.ngay), d.dat); cd.slDauKy += d.dat; } else lam.push({ t: thangCua(c.ngay), ngay: c.ngay, l, i, q: d.dat + d.hong }); }
+  const chia = (muc, gt, trong, f) => { const w = trong.map(x => x[1]), T = tong(w); if (!(T > 0)) { if (Math.abs(gt) >= .5) chua.push({ ...muc, gt }); return; } trong.forEach(([x], k) => f(x, w[k] / T)); };
+  const chung = new Map();
+  for (const d of K) {
+    const p = P.get(d.phieu), l = p.lenh ? lenh.get(p.lenh) : null, dau = d.loai === 'XS' ? 1 : -1, t = thangCua(d.ngay), dong = { id: p.id, so: p.so_phieu, ngay: d.ngay, loai: d.loai, ma_vt: d.ma_vt, lo: d.lo };
+    if (!l) { const k = `${t}|${d.bo_phan}|${d.nhom}`, x = chung.get(k) ?? { t, bo_phan: d.bo_phan, nhom: d.nhom, sl: 0, gt: 0, phieu: [] }; x.sl += dau * d.sl; x.gt += dau * d.gt; x.phieu.push({ ...dong, sl: dau * d.sl, gt: dau * d.gt }); chung.set(k, x); continue; }
+    const i = cds.findIndex(c => c.ten === p.cong_doan), D = dm(l.ma_hang, d.ngay), q = i >= 0 ? cds.map((_, j) => +(i === j)) : (D ?? []).map(x => x.get(d.nhom) ?? 0), T = tong(q);
+    (T > 0 ? q.map(x => x / T) : cds.map((_, j) => +!j)).forEach((k, j) => { if (!k) return; const x = o(l.cd[j], d.nhom); x.sl += dau * d.sl * k; x.gt += dau * d.gt * k; x.phieu.push({ ...dong, sl: dau * d.sl * k, gt: dau * d.gt * k, phan: k < 1 }); l.cd[j].rieng.vt += dau * d.gt * k; });
+  }
+  for (const x of chung.values()) {
+    const theoSL = G.phan_bo_vat_tu === 'san_luong', trong = lam.filter(y => y.t === x.t && y.l.bo_phan === x.bo_phan).map(y => [y, y.q * (theoSL ? y.l.quy_doi * tyLe[y.i] : dm(y.l.ma_hang, y.ngay)?.[y.i].get(x.nhom) ?? 0)]);
+    chia({ loai: 'Vật tư', t: x.t, bo_phan: x.bo_phan, ten: VT.get(x.nhom)?.ten ?? x.nhom, ly_do: trong.length ? 'chưa có định mức của nhóm này' : 'chưa có sản lượng' }, x.gt, trong, (y, k) => { if (!k) return; const c = o(y.l.cd[y.i], x.nhom), f = c.phan_bo.find(z => z.x === x) ?? (c.phan_bo.push({ x, ty_le: 0 }), c.phan_bo.at(-1)); f.ty_le += k; c.sl += x.sl * k; c.gt += x.gt * k; y.l.cd[y.i].rieng.vt += x.gt * k; });
+  }
+  let khauHao = 0; const phieuT = Map.groupBy(K, d => `${thangCua(d.ngay)}|${d.bo_phan}`);
+  for (const { t, chot } of thangs) for (const bp of new Set([...v.la, ...la].map(d => d.bo_phan))) {
+    khauHao += lay(d => d.tk === '627' && d.bo_phan === bp && laKH(d), t); const cua = lam.filter(y => y.t === t && y.l.bo_phan === bp), ly_do = 'chưa có sản lượng theo lệnh';
+    for (const [m, loai, loc] of [['nc', 'Nhân công', d => d.tk === '622'], ['sxc', 'Chi phí chung', d => d.tk === '627' && !laKH(d)]]) { const gt = lay(d => d.bo_phan === bp && loc(d), t); chia({ loai, t, bo_phan: bp, ten: loai, ly_do }, gt, cua.map(y => [y, y.q * khRieng(y.l.ma_hang, y.i, y.ngay)[m]]), (y, k) => { y.l.cd[y.i].rieng[m] += gt * k; }); }
+    if (chot) { const gt = lay(d => d.tk === '621' && d.bo_phan === bp, t) - tong((phieuT.get(`${t}|${bp}`) ?? []).map(d => (d.loai === 'XS' ? 1 : -1) * d.gt)); if (Math.abs(gt) >= 1) chia({ loai: 'Vật tư', t, bo_phan: bp, ten: 'Chênh lệch khi chốt kỳ', ly_do }, gt, cua.map(y => [y, y.q * khRieng(y.l.ma_hang, y.i, y.ngay).vt]), (y, k) => { y.l.cd[y.i].chenh += gt * k; y.l.cd[y.i].rieng.vt += gt * k; }); }
+  }
+  for (const l of lenh.values()) {
+    let truoc = null; const kh = khong(), coDM = !!dm(l.ma_hang, ngay); l.dang_do = khong(); l.co_dm = coDM;
+    l.cd.forEach((c, i) => { c.nhan = truoc ? nhan(truoc, c.dat + c.hong) : khong(); c.tong = cong(cong(cong(khong(), c.nhan), c.rieng), c.dauKy); c.gia = c.dat > 0 ? nhan(c.tong, 1 / c.dat) : null; cong(kh, khRieng(l.ma_hang, i, ngay)); c.kh = coDM ? { ...kh } : null; if (c.gia) { if (i < cds.length - 1) cong(l.dang_do, c.gia, c.cho); } else cong(l.dang_do, c.tong); c.vt = [...c.vt.values()].sort((a, b) => b.gt - a.gt); truoc = c.gia; c.can_xem = !!(c.gia && c.kh && c.kh.vt && Math.abs(c.gia.vt / c.kh.vt - 1) > G.lech); });
+    const c = l.cd.at(-1); l.xong = c.dat; l.gia = c.gia; l.tp = c.gia ? c.tong : khong(); l.kh = c.kh; l.co_so = l.cd.some(c => c.dat || c.hong || tongKM(c.tong));
+  }
+  const ds = [...lenh.values()].filter(l => l.co_so);
+  const ban = new Map(); let banQD = 0, banKhongMa = 0; for (const c of dl.ct) if (c.loai === 'BH' && !c.huy && c.don_vi === v.ma && c.ngay >= ch.mo_tu && c.ngay <= ngay) for (const d of c.dong) { const h = hang.get(d.ma_hang); if (!h) { banKhongMa += d.tien; continue; } const x = ban.get(h.ma) ?? { sl: 0, tien: 0 }; x.sl += d.so_luong; x.tien += d.tien; ban.set(h.ma, x); banQD += d.so_luong * h.quy_doi; }
+  const Z2 = tong(thangs.map(({ t }) => lay(d => G.z2.includes(d.tk), t))), Z3 = khauHao + tong(thangs.map(({ t }) => lay(d => G.z3.includes(d.tk), t)));
+  const dsH = [...new Set([...ds.map(l => l.ma_hang), ...ban.keys()])].map(ma => { const h = hang.get(ma), ls = ds.filter(l => l.ma_hang === ma), xong = tong(ls.map(l => l.xong)), tp = ls.reduce((a, l) => cong(a, l.tp), khong()), b = ban.get(ma), qd = h?.quy_doi ?? 0, gia = xong > 0 ? nhan(tp, 1 / xong) : null, z1 = gia ? tongKM(gia) : null, z2 = banQD > 0 ? Z2 / banQD * qd : null, z3 = banQD > 0 ? Z3 / banQD * qd : null, gb = b?.sl ? b.tien / b.sl : null, kh = dm(ma, ngay) ? cds.reduce((a, _, i) => cong(a, khRieng(ma, i, ngay)), khong()) : null; return { ma, ten: h?.ten ?? ma, dvt: h?.dvt ?? '', lenh: ls, xong, tp, gia, z1, z2, z3, ztb: z1 === null || z2 === null ? null : z1 + z2 + z3, gia_ban: gb, sl_ban: b?.sl ?? 0, kh }; });
+  const T = { tp: ds.reduce((a, l) => cong(a, l.tp), khong()), dang_do: ds.reduce((a, l) => cong(a, l.dang_do), khong()), dau_ky: ds.reduce((a, l) => l.cd.reduce((b, c) => cong(b, c.dauKy), a), khong()), trong_ky: ds.reduce((a, l) => l.cd.reduce((b, c) => cong(b, c.rieng), a), khong()), chua: tong(chua.map(x => x.gt)), khau_hao: khauHao, z2: Z2, z3: Z3 };
+  return { tu: ch.mo_tu, ngay, cds: cds.map(c => c.ten), thangs, lenh: ds, hang: dsH, chua, tong: T, so_sach: { vt: tong(thangs.map(({ t }) => lay(d => d.tk === '621', t))), nc: tong(thangs.map(({ t }) => lay(d => d.tk === '622', t))), sxc: tong(thangs.map(({ t }) => lay(d => d.tk === '627', t))) }, ban_khong_ma: banKhongMa };
+}
+export { tongKM };

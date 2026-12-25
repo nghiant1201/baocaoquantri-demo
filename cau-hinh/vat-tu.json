@@ -35,9 +35,189 @@
    "nghiep_vu_bp": "X11"
   }
  },
+ "ghi_chu_nhom": "Người nhập chọn nhóm, mã vật tư là ghi thêm. Tồn kho, giá bình quân, định mức, giá thành tính theo nhóm. Chia nhóm theo giá, mỗi nhóm một TK 152, một đơn vị tính. dvt là đồng = nhóm lẫn nhiều đơn vị tính, chỉ theo dõi bằng tiền. Thêm nhóm thì thêm một dòng ở đây.",
+ "nhom_vat_tu": [
+  {
+   "ma": "N-GO-KEO",
+   "ten": "Gỗ keo",
+   "dvt": "m3",
+   "nganh": "Gỗ",
+   "nhanh": "Nguyên liệu",
+   "khoan_muc": "Gỗ keo",
+   "nhom_dg": "V900",
+   "gia": 2600000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-GO-BD",
+   "ten": "Gỗ bạch đàn",
+   "dvt": "m3",
+   "nganh": "Gỗ",
+   "nhanh": "Nguyên liệu",
+   "khoan_muc": "Gỗ bạch đàn",
+   "nhom_dg": "V900",
+   "gia": 3000000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-TEAK",
+   "ten": "Ván teak",
+   "dvt": "m3",
+   "nganh": "Gỗ",
+   "nhanh": "Nguyên liệu",
+   "khoan_muc": "Ván teak mua ngoài",
+   "nhom_dg": "",
+   "gia": 15000000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-DAU-MAU",
+   "ten": "Dầu màu",
+   "dvt": "kg",
+   "nganh": "Gỗ",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Dầu màu, sơn",
+   "nhom_dg": "V940",
+   "gia": 90000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-SON",
+   "ten": "Sơn",
+   "dvt": "kg",
+   "nganh": "Gỗ",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Dầu màu, sơn",
+   "nhom_dg": "V940",
+   "gia": 70000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-BAO-BI",
+   "ten": "Bao bì, thùng carton",
+   "dvt": "cái",
+   "nganh": "Gỗ",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Bao bì, thùng carton",
+   "nhom_dg": "V943",
+   "gia": 25000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-KEO",
+   "ten": "Keo",
+   "dvt": "kg",
+   "nganh": "Gỗ",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Keo",
+   "nhom_dg": "V947",
+   "gia": 60000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-INOX",
+   "ten": "Vít, bản lề inox",
+   "dvt": "kg",
+   "nganh": "Gỗ",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Inox, sắt",
+   "nhom_dg": "V944",
+   "gia": 85000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-PHU-KIEN",
+   "ten": "Phụ kiện khác",
+   "dvt": "đồng",
+   "nganh": "Gỗ",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Phụ kiện khác",
+   "nhom_dg": "",
+   "gia": 1,
+   "con_dung": true
+  },
+  {
+   "ma": "N-DA-KHOI",
+   "ten": "Đá khối",
+   "dvt": "m3",
+   "nganh": "Đá",
+   "nhanh": "Nguyên liệu",
+   "khoan_muc": "Đá khối",
+   "nhom_dg": "",
+   "gia": 7000000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-DA-BOT",
+   "ten": "Bột đá",
+   "dvt": "tấn",
+   "nganh": "Đá",
+   "nhanh": "Nguyên liệu",
+   "khoan_muc": "Bột đá",
+   "nhom_dg": "",
+   "gia": 2500000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-DA-TAM",
+   "ten": "Đá tấm mua ngoài",
+   "dvt": "m2",
+   "nganh": "Đá",
+   "nhanh": "Nguyên liệu",
+   "khoan_muc": "Đá tấm mua ngoài",
+   "nhom_dg": "",
+   "gia": 600000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-DA-HC",
+   "ten": "Hóa chất",
+   "dvt": "kg",
+   "nganh": "Đá",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Hóa chất",
+   "nhom_dg": "",
+   "gia": 50000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-DA-BB",
+   "ten": "Bao bì",
+   "dvt": "cái",
+   "nganh": "Đá",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Bao bì",
+   "nhom_dg": "",
+   "gia": 40000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-DA-LUOI",
+   "ten": "Lưỡi cắt",
+   "dvt": "cái",
+   "nganh": "Đá",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Lưỡi cắt",
+   "nhom_dg": "",
+   "gia": 900000,
+   "con_dung": true
+  },
+  {
+   "ma": "N-DA-KHAC",
+   "ten": "Vật tư khác",
+   "dvt": "kg",
+   "nganh": "Đá",
+   "nhanh": "Vật tư",
+   "khoan_muc": "Vật tư khác",
+   "nhom_dg": "",
+   "gia": 50000,
+   "con_dung": true
+  }
+ ],
  "vat_tu": [
   {
    "ma": "GO-KEO",
+   "nhom": "N-GO-KEO",
    "ma_sap": "99000000001",
    "ten": "Gỗ keo tròn",
    "dvt": "m3",
@@ -53,6 +233,7 @@
   },
   {
    "ma": "GO-BD",
+   "nhom": "N-GO-BD",
    "ma_sap": "99000000002",
    "ten": "Gỗ bạch đàn tròn",
    "dvt": "m3",
@@ -68,6 +249,7 @@
   },
   {
    "ma": "VAN-TEAK",
+   "nhom": "N-TEAK",
    "ma_sap": "99000000003",
    "ten": "Ván teak mua ngoài",
    "dvt": "m3",
@@ -83,6 +265,7 @@
   },
   {
    "ma": "SON-MAU",
+   "nhom": "N-DAU-MAU",
    "ma_sap": "99000000004",
    "ten": "Dầu màu",
    "dvt": "kg",
@@ -98,6 +281,7 @@
   },
   {
    "ma": "SON-LOT",
+   "nhom": "N-SON",
    "ma_sap": "99000000005",
    "ten": "Sơn lót",
    "dvt": "kg",
@@ -113,6 +297,7 @@
   },
   {
    "ma": "SON-CU",
+   "nhom": "N-SON",
    "ma_sap": "99000000006",
    "ten": "Sơn bóng mã cũ",
    "dvt": "kg",
@@ -128,6 +313,7 @@
   },
   {
    "ma": "BB-THUNG",
+   "nhom": "N-BAO-BI",
    "ma_sap": "99000000007",
    "ten": "Thùng carton",
    "dvt": "cái",
@@ -143,6 +329,7 @@
   },
   {
    "ma": "KEO-GHEP",
+   "nhom": "N-KEO",
    "ma_sap": "99000000008",
    "ten": "Keo ghép gỗ",
    "dvt": "kg",
@@ -158,6 +345,7 @@
   },
   {
    "ma": "INOX-01",
+   "nhom": "N-INOX",
    "ma_sap": "99000000009",
    "ten": "Vít, bản lề inox",
    "dvt": "kg",
@@ -173,6 +361,7 @@
   },
   {
    "ma": "DA-KHOI",
+   "nhom": "N-DA-KHOI",
    "ma_sap": "",
    "ten": "Đá khối",
    "dvt": "m3",
@@ -188,6 +377,7 @@
   },
   {
    "ma": "DA-BOT",
+   "nhom": "N-DA-BOT",
    "ma_sap": "",
    "ten": "Bột đá",
    "dvt": "tấn",
@@ -203,6 +393,7 @@
   },
   {
    "ma": "DA-TAM",
+   "nhom": "N-DA-TAM",
    "ma_sap": "",
    "ten": "Đá tấm mua ngoài",
    "dvt": "m2",
@@ -218,6 +409,7 @@
   },
   {
    "ma": "DA-HC",
+   "nhom": "N-DA-HC",
    "ma_sap": "",
    "ten": "Hóa chất",
    "dvt": "kg",
@@ -233,6 +425,7 @@
   },
   {
    "ma": "DA-BB",
+   "nhom": "N-DA-BB",
    "ma_sap": "",
    "ten": "Bao bì",
    "dvt": "cái",
@@ -248,6 +441,7 @@
   },
   {
    "ma": "DA-LUOI",
+   "nhom": "N-DA-LUOI",
    "ma_sap": "",
    "ten": "Lưỡi cắt",
    "dvt": "cái",
@@ -263,6 +457,7 @@
   },
   {
    "ma": "DA-VT",
+   "nhom": "N-DA-KHAC",
    "ma_sap": "",
    "ten": "Vật tư khác",
    "dvt": "kg",
