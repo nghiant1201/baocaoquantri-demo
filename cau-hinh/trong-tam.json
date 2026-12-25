@@ -1,0 +1,184 @@
+{
+ "toi_da": 3,
+ "nhom": {
+  "NGAN_SACH": "Ngân sách",
+  "XU_HUONG": "Xu hướng",
+  "DO_LUONG": "Đo lường",
+  "CHI_PHI": "Chi phí"
+ },
+ "luon": [
+  "Lợi nhuận so kế hoạch",
+  "Tiền 30 ngày tới",
+  "Phải thu quá hạn"
+ ],
+ "chi_tieu": [
+  {
+   "ma": "DT_KH",
+   "nhom": "NGAN_SACH",
+   "ten": "Doanh thu so kế hoạch",
+   "nghia": "Doanh thu lũy kế chia kế hoạch cùng thời gian",
+   "dang": "%",
+   "chieu": "cao",
+   "tot": 95,
+   "xu_ly": 80
+  },
+  {
+   "ma": "DU_BAO",
+   "nhom": "NGAN_SACH",
+   "ten": "Dự báo lợi nhuận năm",
+   "nghia": "Dự báo lợi nhuận cả năm chia kế hoạch năm",
+   "dang": "%",
+   "chieu": "cao",
+   "khoa": true
+  },
+  {
+   "ma": "XU_DT",
+   "nhom": "XU_HUONG",
+   "ten": "Doanh thu tháng tăng, giảm",
+   "nghia": "Doanh thu tháng này so với 3 tháng trước",
+   "dang": "+%",
+   "chieu": "cao",
+   "tot": -3,
+   "xu_ly": -15
+  },
+  {
+   "ma": "XU_TON",
+   "nhom": "XU_HUONG",
+   "ten": "Tồn kho tăng hơn bán hàng",
+   "nghia": "Mức tăng tồn kho trừ mức tăng doanh thu trong 3 tháng",
+   "dang": "+%",
+   "chieu": "thap",
+   "tot": 3,
+   "xu_ly": 15
+  },
+  {
+   "ma": "XU_THU",
+   "nhom": "XU_HUONG",
+   "ten": "Phải thu tăng hơn bán hàng",
+   "nghia": "Mức tăng phải thu trừ mức tăng doanh thu trong 3 tháng",
+   "dang": "+%",
+   "chieu": "thap",
+   "tot": 3,
+   "xu_ly": 15
+  },
+  {
+   "ma": "TON_NGAY",
+   "nhom": "DO_LUONG",
+   "ten": "Số ngày tồn kho",
+   "nghia": "Hàng tồn đủ dùng, đủ bán bao nhiêu ngày",
+   "dang": "ngày",
+   "chieu": "thap"
+  },
+  {
+   "ma": "THU_NGAY",
+   "nhom": "DO_LUONG",
+   "ten": "Số ngày thu nợ",
+   "nghia": "Bán hàng bao nhiêu ngày thì thu được tiền",
+   "dang": "ngày",
+   "chieu": "thap"
+  },
+  {
+   "ma": "TON_CHAM",
+   "nhom": "DO_LUONG",
+   "ten": "Hàng chậm trên 90 ngày",
+   "nghia": "Hàng để bán chậm trên 90 ngày chia tổng hàng để bán",
+   "dang": "%",
+   "chieu": "thap",
+   "tot": 15,
+   "xu_ly": 30
+  },
+  {
+   "ma": "DON_TRE",
+   "nhom": "DO_LUONG",
+   "ten": "Đơn hàng trễ hẹn",
+   "nghia": "Tiền hàng trễ hẹn chia tiền hàng còn phải giao",
+   "dang": "%",
+   "chieu": "thap",
+   "tot": 5,
+   "xu_ly": 15
+  },
+  {
+   "ma": "NL_DT",
+   "nhom": "CHI_PHI",
+   "ten": "Nguyên liệu / doanh thu",
+   "nghia": "Phần nguyên liệu trong TK 621 chia doanh thu, so với tỷ lệ kế hoạch",
+   "dang": "%",
+   "chieu": "thap",
+   "so_ke_hoach": "621NL",
+   "tot": 102,
+   "xu_ly": 108
+  },
+  {
+   "ma": "NC_DT",
+   "nhom": "CHI_PHI",
+   "ten": "Nhân công / doanh thu",
+   "nghia": "Chi phí 622 chia doanh thu, so với tỷ lệ kế hoạch",
+   "dang": "%",
+   "chieu": "thap",
+   "so_ke_hoach": "622",
+   "tot": 102,
+   "xu_ly": 108
+  },
+  {
+   "ma": "SXC_DT",
+   "nhom": "CHI_PHI",
+   "ten": "Sản xuất chung / doanh thu",
+   "nghia": "Chi phí 627 chia doanh thu, so với tỷ lệ kế hoạch",
+   "dang": "%",
+   "chieu": "thap",
+   "so_ke_hoach": "627",
+   "tot": 102,
+   "xu_ly": 108
+  },
+  {
+   "ma": "GIA_THANH",
+   "nhom": "CHI_PHI",
+   "ten": "Giá thành so kế hoạch",
+   "nghia": "Giá thành thực tế hàng đã làm xong chia giá thành kế hoạch",
+   "dang": "%",
+   "chieu": "thap",
+   "tot": 102,
+   "xu_ly": 108
+  }
+ ],
+ "nganh": {
+  "Gỗ": {
+   "nhom": "CHI_PHI",
+   "chi_tieu": [
+    "NL_DT",
+    "GIA_THANH",
+    "DON_TRE"
+   ]
+  },
+  "Đá": {
+   "nhom": "DO_LUONG",
+   "chi_tieu": [
+    "TON_NGAY",
+    "TON_CHAM",
+    "THU_NGAY"
+   ]
+  },
+  "Ô tô": {
+   "nhom": "NGAN_SACH",
+   "chi_tieu": [
+    "DT_KH",
+    "DU_BAO",
+    "TON_NGAY"
+   ]
+  },
+  "Viên nén": {
+   "nhom": "CHI_PHI",
+   "chi_tieu": [
+    "NL_DT",
+    "GIA_THANH"
+   ]
+  },
+  "Bất động sản": {
+   "nhom": "NGAN_SACH",
+   "chi_tieu": [
+    "DT_KH",
+    "DU_BAO"
+   ]
+  }
+ }
+}

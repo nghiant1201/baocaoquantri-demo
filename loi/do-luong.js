@@ -7,22 +7,22 @@ export function tungThang(v, cauHinh, thang) {
 }
 /** Các tháng gần nhất dùng để tính bình quân; tháng đang chạy phải đủ số ngày tối thiểu mới được tính. */
 export const cuaSo = (ds, q) => ds.filter(t => t.co && t.phan > 0 && (t.tam === null || t.tam >= q.ngay_toi_thieu)).slice(-q.so_thang_da);
-const xepMuc = (x, muc, q) => x === null || !muc ? null : x <= muc * (1 + 1e-9) ? 0 : x <= muc * q.he_so_xu_ly ? 1 : 2;
+const xepMuc = (x, muc, xl) => x === null || !muc ? null : x <= muc * (1 + 1e-9) ? 0 : x <= xl * (1 + 1e-9) ? 1 : 2;
 
 /** soDu[ma][i] = { ton, phai_thu, qua_han } cuối tháng i + 1 (đồng), thiếu thì null. */
 export function doLuong({ dvs, cauHinh, q, soDu = {}, thang }) {
-  const dv = dvs.filter(v => v.la).map(v => ({ v, th: tungThang(v, cauHinh, thang), du: soDu[v.ma] ?? [], muc: q.muc[v.nganh] ?? {} })).filter(d => d.th.some(t => t.co));
+  const dv = dvs.filter(v => v.la).map(v => ({ v, th: tungThang(v, cauHinh, thang), du: soDu[v.ma] ?? [], muc: q.muc_dv?.[v.ma] ?? q.muc[v.nganh] ?? {} })).filter(d => d.th.some(t => t.co));
   const tai = (ds, t) => {
     const x = ds.map(d => { const c = cuaSo(d.th.slice(0, t), q), ng = c.reduce((a, y) => a + y.soNgay, 0), s = d.du[t - 1] ?? {}; return { d, s, gvNgay: ng ? chia(cong(c, y => y.gv), ng) : null, dtNgay: ng ? chia(cong(c, y => y.dt), ng) : null }; });
-    const ngay = (k, f, m) => { const co = x.filter(y => y.s[k] !== null && y.s[k] !== undefined && y[f] > 0), mau = cong(co, y => y[f]), cm = co.length > 0 && co.every(y => y.d.muc[m]); return { gt: chia(cong(co, y => y.s[k]), mau), muc: cm ? cong(co, y => y.d.muc[m] * y[f]) / mau : null }; };
+    const ngay = (k, f, m) => { const co = x.filter(y => y.s[k] !== null && y.s[k] !== undefined && y[f] > 0), mau = cong(co, y => y[f]), cm = co.length > 0 && co.every(y => y.d.muc[m]); return { gt: chia(cong(co, y => y.s[k]), mau), muc: cm ? cong(co, y => y.d.muc[m] * y[f]) / mau : null, xl: cm ? cong(co, y => (y.d.muc[m + '_xl'] ?? y.d.muc[m] * q.he_so_xu_ly) * y[f]) / mau : null }; };
     const ton = ngay('ton', 'gvNgay', 'ton'), thu = ngay('phai_thu', 'dtNgay', 'thu'), lk = k => cong(ds, d => cong(d.th.slice(0, t), y => y[k]));
     const co = x.filter(y => (y.s.phai_thu ?? null) !== null && (y.s.qua_han ?? null) !== null);
-    return { thang: t, ton_ngay: ton.gt, ton_muc: ton.muc, thu_ngay: thu.gt, thu_muc: thu.muc, qua_han: chia(cong(co, y => y.s.qua_han), cong(co, y => y.s.phai_thu)), lai: chia(lk('ln'), lk('dt')), ton: cong(x, y => y.s.ton), phai_thu: cong(x, y => y.s.phai_thu) };
+    return { thang: t, ton_ngay: ton.gt, ton_muc: ton.muc, ton_xl: ton.xl, thu_ngay: thu.gt, thu_muc: thu.muc, thu_xl: thu.xl, qua_han: chia(cong(co, y => y.s.qua_han), cong(co, y => y.s.phai_thu)), lai: chia(lk('ln'), lk('dt')), ton: cong(x, y => y.s.ton), phai_thu: cong(x, y => y.s.phai_thu) };
   };
-  const nhom = ds => { const chuoi = [...Array(thang)].map((_, i) => tai(ds, i + 1)), nay = chuoi.at(-1), truoc = chuoi[thang - 1 - q.cach_so] ?? null; return { chuoi, nay, truoc, muc: { ton: xepMuc(nay.ton_ngay, nay.ton_muc, q), thu: xepMuc(nay.thu_ngay, nay.thu_muc, q) } }; };
+  const nhom = ds => { const chuoi = [...Array(thang)].map((_, i) => tai(ds, i + 1)), nay = chuoi.at(-1), truoc = chuoi[thang - 1 - q.cach_so] ?? null; return { chuoi, nay, truoc, muc: { ton: xepMuc(nay.ton_ngay, nay.ton_muc, nay.ton_xl), thu: xepMuc(nay.thu_ngay, nay.thu_muc, nay.thu_xl) } }; };
   const duDV = dv.filter(d => d.th.every(t => t.co && t.phan > 0) && d.th.every((_, i) => (d.du[i]?.ton ?? null) !== null && (d.du[i]?.phai_thu ?? null) !== null));
-  const xuHuong = !duDV.length ? [] : [...Array(thang)].map((_, i) => ({ thang: i + 1, ton: cong(duDV, d => d.du[i].ton), phai_thu: cong(duDV, d => d.du[i].phai_thu), dt_thang: cong(duDV, d => chia(d.th[i].dt, d.th[i].phan)), tam: duDV.some(d => d.th[i].tam !== null) }));
-  return { tong: nhom(dv), dv: dv.map(d => ({ ma: d.v.ma, ten: d.v.ten, nganh: d.v.nganh, cu: cuaSo(d.th, q).at(-1)?.thang ?? null, ...nhom([d]) })), xuHuong, duDV: duDV.map(d => d.v.ten), thieuDV: dv.filter(d => !duDV.includes(d)).map(d => d.v.ten) };
+  const xu = ds => !ds.length ? [] : [...Array(thang)].map((_, i) => ({ thang: i + 1, ton: cong(ds, d => d.du[i].ton), phai_thu: cong(ds, d => d.du[i].phai_thu), dt_thang: cong(ds, d => chia(d.th[i].dt, d.th[i].phan)), tam: ds.some(d => d.th[i].tam !== null) })), xuHuong = xu(duDV);
+  return { tong: nhom(dv), dv: dv.map(d => ({ ma: d.v.ma, ten: d.v.ten, nganh: d.v.nganh, cu: cuaSo(d.th, q).at(-1)?.thang ?? null, xh: duDV.includes(d) ? xu([d]) : [], ...nhom([d]) })), xuHuong, duDV: duDV.map(d => d.v.ten), thieuDV: dv.filter(d => !duDV.includes(d)).map(d => d.v.ten) };
 }
 /** So hai chuỗi: nói rõ tồn kho hay phải thu có tăng nhanh hơn bán hàng không. */
 export function nhanXu(xh, k, q) {
