@@ -1,0 +1,75 @@
+{
+ "bat": true,
+ "khac_nguoi": true,
+ "chan_ngay_tuong_lai": false,
+ "trung": {
+  "NM": 3,
+  "XS": 0,
+  "NL": 0,
+  "XK": 0,
+  "BH": 0,
+  "HM": 3,
+  "DH": 3,
+  "PT": 3,
+  "PC": 3,
+  "SL": 0
+ },
+ "ngay_xa": 7,
+ "so_luong": {
+  "gap": 3,
+  "toi_thieu_mau": 5
+ },
+ "so_tien": {
+  "gap": 5,
+  "toi_thieu_mau": 2
+ },
+ "gia_mua": {
+  "lech_don_mua": 0.05,
+  "lech": 0.2,
+  "toi_thieu_mau": 3
+ },
+ "gia_ban": {
+  "lech_don": 0.01,
+  "lech": 0.3
+ },
+ "hoa_don_lech_kho": 0.01,
+ "gia_sap_gap": 3,
+ "danh_sach_lech": 0.5,
+ "tin_cay": {
+  "cao": 90,
+  "vua": 70,
+  "moi_phieu_cho": 5,
+  "muc": [
+   {
+    "ma": "du_ngay",
+    "ten": "Nhập đủ các ngày làm việc",
+    "diem": 30,
+    "ai": "NL-VT, KH Kinh doanh"
+   },
+   {
+    "ma": "cho",
+    "ten": "Không còn phiếu chờ xác nhận",
+    "diem": 20,
+    "ai": "Người quản trị"
+   },
+   {
+    "ma": "ma_vt",
+    "ten": "Vật tư đã xếp nhóm, đủ quy đổi đơn vị tính",
+    "diem": 15,
+    "ai": "NL-VT"
+   },
+   {
+    "ma": "tien_no",
+    "ten": "Danh sách tiền, công nợ đủ và mới",
+    "diem": 10,
+    "ai": "Kế toán"
+   },
+   {
+    "ma": "so_cai",
+    "ten": "Khớp sổ cái",
+    "diem": 25,
+    "ai": "Kế toán"
+   }
+  ]
+ }
+}
