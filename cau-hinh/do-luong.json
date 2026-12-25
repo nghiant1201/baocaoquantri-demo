@@ -1,0 +1,66 @@
+{
+ "so_thang_da": 3,
+ "ngay_toi_thieu": 10,
+ "cach_so": 3,
+ "di_ngang": 0.03,
+ "he_so_xu_ly": 1.2,
+ "muc": {
+  "Gỗ": {
+   "ton": 60,
+   "thu": 50
+  },
+  "Đá": {
+   "ton": 80,
+   "thu": 60
+  },
+  "Ô tô": {
+   "ton": 60,
+   "thu": 15
+  },
+  "Viên nén": {
+   "ton": 30,
+   "thu": 45
+  }
+ },
+ "ghi_chu_ban_trinh": "Các phần của bản trình theo thứ tự in, mỗi phần một trang. phu_trach: phòng ghi nhận xét. dai: số chữ tối đa của một nhận xét.",
+ "ban_trinh": {
+  "dai": 500,
+  "phan": [
+   {
+    "ma": "TOM_TAT",
+    "ten": "Tóm tắt và việc cần quyết",
+    "phu_trach": "Kế toán"
+   },
+   {
+    "ma": "KET_QUA",
+    "ten": "Kết quả kinh doanh so với kế hoạch",
+    "phu_trach": "Kế toán"
+   },
+   {
+    "ma": "DU_BAO",
+    "ten": "Dự báo cả năm",
+    "phu_trach": "KH Kinh doanh"
+   },
+   {
+    "ma": "TIEN",
+    "ten": "Tiền và nợ vay",
+    "phu_trach": "Kế toán"
+   },
+   {
+    "ma": "PHAI_THU",
+    "ten": "Phải thu khách hàng",
+    "phu_trach": "KH Kinh doanh"
+   },
+   {
+    "ma": "TON_KHO",
+    "ten": "Tồn kho",
+    "phu_trach": "NL-VT"
+   },
+   {
+    "ma": "CHI_PHI",
+    "ten": "Chi phí và giá thành",
+    "phu_trach": "NL-VT"
+   }
+  ]
+ }
+}
